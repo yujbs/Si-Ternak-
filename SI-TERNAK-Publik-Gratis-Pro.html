@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#174d35">
+<meta name="description" content="SI TERNAK - aplikasi manajemen peternakan semua jenis ternak">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>SI TERNAK</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#183329;background:#f3f7f4;--green:#174d35;--green2:#26734c;--line:#e1eae3;--muted:#718078}
+*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(135deg,#174d35,#26734c);color:#fff;padding:22px 18px 30px;border-radius:0 0 25px 25px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:12px;letter-spacing:1.2px;opacity:.85}.brandname{font-size:27px;font-weight:800;margin:4px 0}.sub{font-size:13px;opacity:.85}.avatar{width:42px;height:42px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:23px}
+main{max-width:850px;margin:auto;padding:0 15px 25px}.welcome{margin-top:-13px;position:relative;background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:0 5px 18px #173c2810}
+.welcome small{color:var(--muted)}.welcome h2{font-size:19px;margin:4px 0}.welcome p{font-size:13px;color:var(--muted);margin:0}
+.tabs{display:flex;gap:7px;overflow:auto;padding:15px 0 5px;position:sticky;top:0;background:#f3f7f4;z-index:3}.tabs button{white-space:nowrap;flex:1}
+button{border:0;border-radius:12px;padding:11px 13px;background:#e6efe9;color:var(--green);font-weight:700;font-size:13px;cursor:pointer}.primary{background:var(--green)!important;color:#fff!important}.outline{background:#fff;border:1px solid var(--line)}
+h2.section{font-size:18px;margin:15px 0 10px}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;min-height:112px}.metric .ico{font-size:19px}.metric .label{font-size:12px;color:var(--muted);margin-top:7px}.metric b{display:block;font-size:23px;margin-top:3px;letter-spacing:-.5px}.metric .hint{font-size:11px;color:var(--muted);margin-top:3px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin:11px 0}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.cardhead b{font-size:14px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.quick button{padding:13px 10px;text-align:left;background:#edf5ef;display:flex;align-items:center;gap:9px}.quick span{font-size:19px}
+.barrow{display:grid;grid-template-columns:65px 1fr 35px;align-items:center;gap:8px;margin:11px 0;font-size:12px}.track{height:9px;background:#edf2ee;border-radius:20px;overflow:hidden}.fill{height:100%;background:#39865b;border-radius:20px;min-width:0}
+.balance{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #edf1ed;font-size:13px}.balance:first-of-type{border-top:0}.green{color:#21804c}.red{color:#bb493b}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid #edf1ed;padding:12px 0}.item:first-child{border-top:0}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #cddbd1;border-radius:10px;font:inherit;background:#fff}textarea{min-height:70px}form button{width:100%;margin-top:14px}
+.hidden{display:none}.danger{background:#fff0ed;color:#a33b2d;padding:8px 10px}.notice{font-size:11px;color:#718078;line-height:1.5}footer{text-align:center;color:#849188;font-size:11px;padding:20px}
+@media(min-width:600px){main{padding:0 24px 30px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.quick{grid-template-columns:repeat(4,1fr)}}
+/* Halaman awal / autentikasi */
+.login-screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 15% 10%,#dceee1 0,transparent 36%),linear-gradient(145deg,#f3f7f4,#e8f1eb)}
+.login-panel{width:min(100%,420px);background:#fff;border:1px solid #e1eae3;border-radius:26px;padding:30px 24px;box-shadow:0 18px 55px #173c2815;text-align:center}
+.login-logo{width:78px;height:78px;margin:0 auto 15px;border-radius:24px;background:#e8f3eb;display:grid;place-items:center;font-size:43px}
+.login-brand{font-size:28px;font-weight:850;letter-spacing:-.8px;color:#174d35;margin:0}
+.login-tagline{font-size:14px;color:#718078;line-height:1.6;margin:9px 0 25px}
+.login-actions{display:grid;gap:11px}
+.login-btn{width:100%;min-height:50px;border-radius:13px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:10px}
+.google-btn{background:#fff;border:1px solid #d8e1da;color:#26352c}
+.google-mark{font-weight:800;font-size:19px;color:#4285f4}
+.guest-btn{background:#174d35;color:#fff}
+.login-note{font-size:11px;line-height:1.55;color:#829087;margin:19px 0 0}
+.login-error{font-size:12px;line-height:1.5;color:#a33b2d;background:#fff0ed;border-radius:10px;padding:10px;margin-top:12px;display:none}
+.app-hidden{display:none!important}
+
+/* Splash screen dan identitas SI TERNAK */
+#splashScreen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#123d2b,#26734c);color:#fff;transition:opacity .35s ease,visibility .35s ease}
+#splashScreen.done{opacity:0;visibility:hidden;pointer-events:none}
+.splash-inner{text-align:center;padding:28px}
+.splash-logo{width:112px;height:112px;margin:0 auto 18px;border-radius:32px;background:#ffffff18;display:grid;place-items:center;box-shadow:0 15px 35px #071d1250}
+.splash-logo svg{width:90px;height:90px}
+.splash-title{font-size:32px;font-weight:900;letter-spacing:1px}
+.splash-sub{font-size:12px;letter-spacing:2px;color:#d7ecdd;margin-top:5px}
+.splash-loader{width:150px;height:5px;background:#ffffff35;border-radius:20px;margin:28px auto 12px;overflow:hidden}
+.splash-loader:after{content:"";display:block;height:100%;width:42%;background:#a5e6b4;border-radius:20px;animation:loading 1.1s ease-in-out infinite}
+@keyframes loading{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+.login-logo{background:#174d35;border-radius:25px}
+.login-logo svg{width:66px;height:66px}
+.brandname{display:flex;align-items:center;gap:8px}
+.brandname svg{width:34px;height:34px;flex:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;top:auto;max-width:850px;margin:auto;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -5px 18px #173c2810;z-index:10;justify-content:space-around}
+.tabs button{flex:1;min-width:0;border-radius:11px;padding:10px 2px;font-size:10px}
+#appMain{padding-bottom:95px}
+footer{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+@media(min-width:600px){.tabs{border:1px solid var(--line);border-radius:18px 18px 0 0}.tabs button{max-width:150px;font-size:11px}}
+
+:root{--bg:#f3f7f4;--card:#fff;--text:#183329;--soft:#edf5ef}
+[data-dark]{--bg:#0e1913;--card:#17251d;--text:#e3efe7;--line:#2a3c31;--muted:#95aa9d;--soft:#22352a;color-scheme:dark}
+body{background:var(--bg);color:var(--text)}.hidden{display:none!important}
+.card,.metric,.welcome,.tabs,input,select,textarea,.outline{background:var(--card);color:var(--text)}
+input,select,textarea{border-color:var(--line)}
+[data-dark] button{background:var(--soft);color:#a5e6b4}[data-dark] .quick button{background:var(--soft)}[data-dark] .track{background:#2a3c31}[data-dark] .danger{background:#3a2220;color:#ffb4a8}[data-dark] .item,[data-dark] .balance{border-color:var(--line)}
+main{zoom:var(--zoom,1)}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;padding:8px 1px;background:transparent}.tabs button i{font-style:normal;font-size:18px}
+.avatar{border:0;color:#fff;position:relative;cursor:pointer;font-size:21px}.badge{position:absolute;top:-4px;right:-4px;background:#e5533d;color:#fff;font-size:10px;border-radius:10px;min-width:17px;padding:2px 4px;font-weight:800}
+.th{width:54px;height:54px;border-radius:14px;object-fit:cover;background:var(--soft);display:grid;place-items:center;font-size:28px;flex:none}
+.row{display:flex;gap:11px;align-items:center;cursor:pointer}.row>div{flex:1;min-width:0}
+.bd{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:700;background:#e2f3e8;color:#21804c}.bd.sakit{background:#fde7e3;color:#bb493b}.bd.perawatan{background:#fff1d6;color:#9a6a0a}
+.modal{position:fixed;inset:0;background:#0007;z-index:50;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--card);width:min(100%,600px);max-height:90svh;overflow:auto;border-radius:22px 22px 0 0;padding:18px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.facts div{background:var(--soft);border-radius:12px;padding:10px;font-size:13px}.facts small{display:block;color:var(--muted);font-size:11px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini{padding:8px 10px;font-size:12px}
+.nt{display:flex;gap:11px;padding:11px 0;border-top:1px solid var(--line)}.nt:first-child{border-top:0}.p0 b{color:#bb493b}.p1 b{color:#b07a10}
+.menu button{width:100%;text-align:left;display:flex;gap:12px;align-items:center;padding:15px;margin:8px 0;background:var(--card)!important;border:1px solid var(--line);color:var(--text)!important}
+.acards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:600px){.acards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.acard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 3px 12px #173c280d}.acard>img,.acard .ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:grid;place-items:center;font-size:46px;background:var(--soft)}
+.acard .ab{position:absolute;top:8px;right:8px}.ac{padding:10px}.ac b{display:block;font-size:14px}.ac small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.chips{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 4px}.chips span{background:var(--soft);border-radius:8px;padding:3px 7px;font-size:11px;font-weight:700}
+.splash-logo{animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.splash-title,.splash-sub{animation:rise .8s .2s both}@keyframes rise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.splash-dev{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:11px;letter-spacing:1px;color:#bfe3c9;animation:rise .8s .6s both}.splash-dev b{display:block;color:#fff;font-size:15px;letter-spacing:.5px;margin-top:4px}
+.login-dev{font-size:11px;color:#829087;margin-top:14px}.login-dev b{color:#174d35}
+.splash-species{display:flex;gap:11px;justify-content:center;margin-top:14px;font-size:21px}.splash-species span{animation:pop .5s both}
+/* Paket Gratis dan Pro */
+.plan-hero{background:linear-gradient(135deg,#123d2b,#26734c);color:#fff;border-radius:18px;padding:17px;margin:12px 0}.plan-grid{display:grid;grid-template-columns:1fr;gap:10px}.plan-card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:15px}.plan-card h3{margin:0 0 5px;font-size:16px}.plan-price{font-size:25px;font-weight:850;color:var(--green);margin:8px 0}.plan-card ul{padding-left:19px;margin:10px 0;font-size:12px;line-height:1.8}.plan-card button{width:100%;margin-top:8px}.plan-tag{display:inline-block;background:#e8f3eb;color:#174d35;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:800}[data-dark] .plan-card{background:var(--card)}[data-dark] .plan-tag{background:#22352a;color:#cfe9d6}
+.fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:18px;background:var(--green)!important;color:#fff!important;font-size:30px;line-height:1;box-shadow:0 8px 20px #174d3560;z-index:11;padding:0}.sheet svg{max-width:100%;height:auto}.tip{background:linear-gradient(135deg,#e8f3eb,#f6fbe9);color:#174d35;font-size:13px;font-weight:600}[data-dark] .tip{background:#22352a;color:#cfe9d6}
+
+/* Profil pengguna pertama kali */
+.profile-setup{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(145deg,#eaf3ec,#f7faf7)}
+.profile-setup.hidden{display:none!important}.profile-panel{width:min(100%,430px);background:#fff;border:1px solid #dce8df;border-radius:24px;padding:25px 22px;box-shadow:0 18px 55px #173c2818}.profile-panel h2{margin:0 0 7px;color:#174d35;font-size:24px}.profile-panel p{margin:0 0 17px;color:#718078;font-size:13px;line-height:1.5}.profile-panel .profile-user{background:#edf5ef;border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:#52675a}.profile-panel .profile-error{display:none;background:#fff0ed;color:#a33b2d;border-radius:10px;padding:10px;font-size:12px;margin-top:10px}.profile-panel button{width:100%;margin-top:14px;min-height:48px}
+/* SI TERNAK Premium Dashboard refresh — layout only, existing data logic retained */
+:root{--green:#174d35;--green2:#26734c;--line:#e2ebe4;--muted:#718078;--bg:#f2f6f3;--card:#fff}
+body{background:linear-gradient(180deg,#edf4ef 0,#f5f8f5 260px,var(--bg) 100%);letter-spacing:.005em}
+#appHeader{padding:20px 18px 28px;border-radius:0 0 28px 28px;box-shadow:0 10px 28px #123d2b20}
+#appHeader .brand{font-size:10px;letter-spacing:1.7px;font-weight:800}
+#appHeader .brandname{font-size:28px;letter-spacing:-.7px}
+#appHeader .sub{font-size:12px}
+.welcome{margin-top:-13px;border:0;border-radius:20px;padding:17px 18px;box-shadow:0 8px 24px #173c2810}
+.welcome h2{font-size:20px;letter-spacing:-.4px}
+.dashboard-hero{margin:14px 0 18px;padding:18px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#123d2b 0%,#174d35 58%,#28764e 100%);box-shadow:0 12px 28px #174d3528;overflow:hidden;position:relative}
+.dashboard-hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff18;border-radius:50%;right:-70px;top:20px;box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff05;pointer-events:none}
+.hero-top,.hero-main,.hero-stats,.hero-actions{position:relative;z-index:1}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;letter-spacing:1.2px;font-weight:800;color:#c9e4d1}
+.hero-live{display:flex;align-items:center;gap:6px;letter-spacing:0;font-weight:600;font-size:10px;background:#ffffff17;padding:6px 9px;border-radius:20px}
+.hero-live i{width:6px;height:6px;border-radius:50%;background:#9be0ae;box-shadow:0 0 0 4px #9be0ae20}
+.hero-main{display:flex;justify-content:space-between;align-items:center;margin:18px 0 15px}
+.hero-label{font-size:12px;color:#d3e8d9}
+.hero-total{display:flex;align-items:baseline;gap:8px;margin-top:2px;font-size:38px;font-weight:850;letter-spacing:-1.4px;font-variant-numeric:tabular-nums}
+.hero-total small{font-size:11px;font-weight:500;letter-spacing:0;color:#c9e4d1}
+.hero-mark{width:62px;height:62px;display:grid;place-items:center;border-radius:20px;background:#ffffff16;font-size:34px;border:1px solid #ffffff20}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 0;border-top:1px solid #ffffff26;border-bottom:1px solid #ffffff26}
+.hero-stats>div{display:flex;flex-direction:column;gap:4px;padding-left:9px;border-left:1px solid #ffffff25}
+.hero-stats>div:first-child{padding-left:0;border-left:0}
+.hero-stats small{font-size:10px;color:#c9e4d1}
+.hero-stats b{font-size:17px;color:#fff;font-variant-numeric:tabular-nums}
+.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.hero-actions button{border-radius:11px;padding:11px 8px;font-size:11px;background:#ffffff18;color:#fff;border:1px solid #ffffff30}
+.hero-actions button:first-child{background:#fff;color:#174d35;border-color:#fff}
+#home h2.section{font-size:17px;font-weight:800;letter-spacing:-.25px;margin:20px 2px 11px}
+#home .metric{border:1px solid #e5ede7;border-radius:18px;padding:14px;box-shadow:0 5px 16px #173c2808;min-height:118px}
+#home .metric .ico{width:34px;height:34px;display:grid;place-items:center;background:#eaf3ec;border-radius:11px;font-size:18px}
+#home .metric .label{font-weight:600;margin-top:9px}
+#home .metric b{font-size:21px;overflow-wrap:anywhere}
+#home .card{border:1px solid #e5ede7;border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 5px 18px #173c2808}
+#home .cardhead b{font-size:13px;font-weight:800}
+#home .quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+#home .quick button{border:1px solid #e3ece5;border-radius:13px;background:#f2f7f3;padding:13px 11px}
+#home .item{border-color:#edf2ee}
+#home .tip{border:1px solid #dcebdd;background:linear-gradient(135deg,#e8f3eb,#f7faef);box-shadow:none}
+.tabs{backdrop-filter:blur(16px);background:#ffffffed;border-top:1px solid #e5ede7;box-shadow:0 -8px 25px #173c2810}
+.tabs button{font-weight:650;color:#718078}
+.tabs button.primary{color:#174d35!important;background:#eaf3ec!important}
+.tabs button i{font-size:19px}
+.fab{box-shadow:0 9px 22px #174d3540}
+.card,.metric{transition:box-shadow .18s ease,transform .18s ease}
+@media(min-width:600px){.dashboard-hero{padding:22px 24px}.hero-main{margin:22px 0 18px}.hero-total{font-size:44px}#home .quick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.dashboard-hero{animation:heroIn .45s ease-out both}@keyframes heroIn{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
+[data-dark] .dashboard-hero{background:linear-gradient(135deg,#102e21,#174d35 60%,#205f3e)}
+[data-dark] #home .metric,[data-dark] #home .card{border-color:#2a3c31;box-shadow:none}
+[data-dark] #home .metric .ico{background:#22352a}
+[data-dark] #home .quick button{border-color:#2a3c31}
+
+</style>
+</head>
+<body>
+<section id="splashScreen" aria-label="Memuat SI TERNAK">
+  <div class="splash-inner">
+    <div class="splash-logo"><svg viewBox="0 0 120 120" role="img" aria-label="Logo SI TERNAK" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(24 3) scale(.6)">
+    <path d="M33 40C20 40 12 31 12 18c11 0 20 5 26 14M87 40c13 0 21-9 21-22-11 0-20 5-26 14" fill="none" stroke="#9be0ae" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="19" cy="56" rx="12" ry="7" transform="rotate(-25 19 56)" fill="#fff"/><ellipse cx="101" cy="56" rx="12" ry="7" transform="rotate(25 101 56)" fill="#fff"/>
+    <path d="M34 34h52c9 0 14 8 12 18l-6 32c-2 11-10 18-21 18H49c-11 0-19-7-21-18l-6-32c-2-10 3-18 12-18z" fill="#fff"/>
+    <path d="M60 36c0-11 7-16 16-16-1 10-7 16-16 16z" fill="#9be0ae"/>
+    <circle cx="46" cy="62" r="5" fill="#174d35"/><circle cx="74" cy="62" r="5" fill="#174d35"/>
+    <ellipse cx="60" cy="88" rx="23" ry="15" fill="#9be0ae"/><circle cx="51" cy="88" r="3.5" fill="#174d35"/><circle cx="69" cy="88" r="3.5" fill="#174d35"/>
+  </g>
+  <!-- ayam petelur -->
+  <path d="M15 84c-5 2-8 7-7 12 5-1 9-4 11-8z" fill="#fff"/>
+  <ellipse cx="30" cy="94" rx="17" ry="12" fill="#fff"/><path d="M24 94c4 6 12 6 17 0" fill="none" stroke="#9be0ae" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="44" cy="80" r="8" fill="#fff"/><path d="M41 72c1-4 3-4 4-1 1-3 4-3 4 1z" fill="#ffc94a"/><path d="M51 80l7 3-7 3z" fill="#ffc94a"/><circle cx="46" cy="79" r="1.8" fill="#174d35"/>
+  <path d="M28 106v6M35 106v6" stroke="#ffc94a" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="14" cy="108" rx="5" ry="6.5" fill="#fff3c4"/>
+  <!-- ikan lele -->
+  <path d="M106 94l11-9v18z" fill="#9be0ae"/><ellipse cx="90" cy="94" rx="19" ry="8.5" fill="#9be0ae"/><path d="M84 86c4-5 12-5 16 0z" fill="#7fcf97"/>
+  <circle cx="77" cy="92" r="2" fill="#174d35"/><path d="M71 92c-5-1-8-4-9-6M71 96c-5 1-8 4-9 6M72 94H62" stroke="#9be0ae" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg></div>
+    <div class="splash-title">SI TERNAK</div>
+    <div class="splash-sub">MANAJEMEN PETERNAKAN</div>
+    <div class="splash-species"><span style="animation-delay:0.40s">🐄</span><span style="animation-delay:0.52s">🐔</span><span style="animation-delay:0.64s">🐟</span><span style="animation-delay:0.76s">🐐</span><span style="animation-delay:0.88s">🐑</span><span style="animation-delay:1.00s">🦆</span></div>
+    <div class="splash-loader"></div>
+    <div style="font-size:12px;color:#d7ecdd">Menyiapkan aplikasi...</div>
+  </div>
+  <div class="splash-dev">DIKEMBANGKAN OLEH<b>Nugraha Farm Media</b></div>
+</section>
+
+<section id="loginScreen" class="login-screen">
+  <div class="login-panel">
+    <div class="login-logo"><svg viewBox="0 0 120 120" role="img" aria-label="Logo SI TERNAK" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(24 3) scale(.6)">
+    <path d="M33 40C20 40 12 31 12 18c11 0 20 5 26 14M87 40c13 0 21-9 21-22-11 0-20 5-26 14" fill="none" stroke="#9be0ae" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="19" cy="56" rx="12" ry="7" transform="rotate(-25 19 56)" fill="#fff"/><ellipse cx="101" cy="56" rx="12" ry="7" transform="rotate(25 101 56)" fill="#fff"/>
+    <path d="M34 34h52c9 0 14 8 12 18l-6 32c-2 11-10 18-21 18H49c-11 0-19-7-21-18l-6-32c-2-10 3-18 12-18z" fill="#fff"/>
+    <path d="M60 36c0-11 7-16 16-16-1 10-7 16-16 16z" fill="#9be0ae"/>
+    <circle cx="46" cy="62" r="5" fill="#174d35"/><circle cx="74" cy="62" r="5" fill="#174d35"/>
+    <ellipse cx="60" cy="88" rx="23" ry="15" fill="#9be0ae"/><circle cx="51" cy="88" r="3.5" fill="#174d35"/><circle cx="69" cy="88" r="3.5" fill="#174d35"/>
+  </g>
+  <!-- ayam petelur -->
+  <path d="M15 84c-5 2-8 7-7 12 5-1 9-4 11-8z" fill="#fff"/>
+  <ellipse cx="30" cy="94" rx="17" ry="12" fill="#fff"/><path d="M24 94c4 6 12 6 17 0" fill="none" stroke="#9be0ae" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="44" cy="80" r="8" fill="#fff"/><path d="M41 72c1-4 3-4 4-1 1-3 4-3 4 1z" fill="#ffc94a"/><path d="M51 80l7 3-7 3z" fill="#ffc94a"/><circle cx="46" cy="79" r="1.8" fill="#174d35"/>
+  <path d="M28 106v6M35 106v6" stroke="#ffc94a" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="14" cy="108" rx="5" ry="6.5" fill="#fff3c4"/>
+  <!-- ikan lele -->
+  <path d="M106 94l11-9v18z" fill="#9be0ae"/><ellipse cx="90" cy="94" rx="19" ry="8.5" fill="#9be0ae"/><path d="M84 86c4-5 12-5 16 0z" fill="#7fcf97"/>
+  <circle cx="77" cy="92" r="2" fill="#174d35"/><path d="M71 92c-5-1-8-4-9-6M71 96c-5 1-8 4-9 6M72 94H62" stroke="#9be0ae" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg></div>
+    <h1 class="login-brand">SI TERNAK</h1>
+    <p class="login-tagline">Kelola peternakan lebih mudah dalam satu aplikasi. Catat ternak, pantau keuangan, dan atur kegiatan peternakanmu.</p>
+    <div class="login-actions">
+      <button id="googleLogin" class="login-btn google-btn" type="button"><span class="google-mark">G</span> Masuk dengan Google</button>
+      <button id="guestLogin" class="login-btn guest-btn" type="button">Gunakan tanpa akun <span aria-hidden="true">→</span></button>
+    </div>
+    <div id="loginError" class="login-error" role="alert"></div>
+    <p class="login-note">Tanpa akun, data disimpan di browser perangkat ini. Login Google memerlukan aplikasi dibuka dari domain web yang sudah diizinkan di Firebase.</p>
+    <div class="login-dev">Developer: <b>Nugraha Farm Media</b></div>
+  </div>
+</section>
+<section id="profileSetup" class="profile-setup hidden" aria-label="Atur username SI TERNAK">
+  <div class="profile-panel">
+    <div style="font-size:34px;margin-bottom:8px">👋</div>
+    <h2>Selamat datang!</h2>
+    <p>Sebelum masuk ke SI TERNAK, atur nama dan username akunmu terlebih dahulu.</p>
+    <div id="profileGoogleInfo" class="profile-user">Login Google berhasil</div>
+    <form id="profileSetupForm">
+      <label for="setupDisplayName">Nama kamu</label>
+      <input id="setupDisplayName" maxlength="40" autocomplete="name" placeholder="Contoh: Ahong" required>
+      <label for="setupUsername">Username unik</label>
+      <input id="setupUsername" maxlength="20" minlength="3" autocomplete="username" autocapitalize="none" placeholder="Contoh: ahongfarm" pattern="[a-zA-Z0-9_]{3,20}" required>
+      <p style="font-size:11px;margin:6px 0 0">3–20 karakter. Gunakan huruf, angka, atau garis bawah. Username tidak boleh sama dengan pengguna lain.</p>
+      <div id="profileSetupError" class="profile-error" role="alert"></div>
+      <button id="saveProfileSetup" class="primary" type="submit">Simpan dan masuk ke SI TERNAK</button>
+    </form>
+    <div style="font-size:10px;color:#829087;text-align:center;margin-top:12px">Username dapat dilihat pada profil akunmu.</div>
+  </div>
+</section>
+<header id="appHeader" class="app-hidden"><div class="top"><div><div class="brand">SMART LIVESTOCK MANAGEMENT</div><div class="brandname"><svg viewBox="0 0 120 120" role="img" aria-label="Logo SI TERNAK" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(24 3) scale(.6)">
+    <path d="M33 40C20 40 12 31 12 18c11 0 20 5 26 14M87 40c13 0 21-9 21-22-11 0-20 5-26 14" fill="none" stroke="#9be0ae" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="19" cy="56" rx="12" ry="7" transform="rotate(-25 19 56)" fill="#fff"/><ellipse cx="101" cy="56" rx="12" ry="7" transform="rotate(25 101 56)" fill="#fff"/>
+    <path d="M34 34h52c9 0 14 8 12 18l-6 32c-2 11-10 18-21 18H49c-11 0-19-7-21-18l-6-32c-2-10 3-18 12-18z" fill="#fff"/>
+    <path d="M60 36c0-11 7-16 16-16-1 10-7 16-16 16z" fill="#9be0ae"/>
+    <circle cx="46" cy="62" r="5" fill="#174d35"/><circle cx="74" cy="62" r="5" fill="#174d35"/>
+    <ellipse cx="60" cy="88" rx="23" ry="15" fill="#9be0ae"/><circle cx="51" cy="88" r="3.5" fill="#174d35"/><circle cx="69" cy="88" r="3.5" fill="#174d35"/>
+  </g>
+  <!-- ayam petelur -->
+  <path d="M15 84c-5 2-8 7-7 12 5-1 9-4 11-8z" fill="#fff"/>
+  <ellipse cx="30" cy="94" rx="17" ry="12" fill="#fff"/><path d="M24 94c4 6 12 6 17 0" fill="none" stroke="#9be0ae" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="44" cy="80" r="8" fill="#fff"/><path d="M41 72c1-4 3-4 4-1 1-3 4-3 4 1z" fill="#ffc94a"/><path d="M51 80l7 3-7 3z" fill="#ffc94a"/><circle cx="46" cy="79" r="1.8" fill="#174d35"/>
+  <path d="M28 106v6M35 106v6" stroke="#ffc94a" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="14" cy="108" rx="5" ry="6.5" fill="#fff3c4"/>
+  <!-- ikan lele -->
+  <path d="M106 94l11-9v18z" fill="#9be0ae"/><ellipse cx="90" cy="94" rx="19" ry="8.5" fill="#9be0ae"/><path d="M84 86c4-5 12-5 16 0z" fill="#7fcf97"/>
+  <circle cx="77" cy="92" r="2" fill="#174d35"/><path d="M71 92c-5-1-8-4-9-6M71 96c-5 1-8 4-9 6M72 94H62" stroke="#9be0ae" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg><span>SI TERNAK</span></div><div class="sub">Satu aplikasi untuk semua jenis ternak</div></div><button class="avatar" onclick="show('notif')" aria-label="Notifikasi">🔔<span id="bellBadge" class="badge hidden">0</span></button></div></header>
+<main id="appMain" class="app-hidden">
+<div class="welcome"><small id="today"></small><h2>Selamat datang, Peternak! 👋</h2><p>Pantau kondisi peternakanmu dari satu dashboard.</p></div>
+<nav class="tabs" id="nav">
+<button data-t="home" class="primary"><i>🏠</i>Dashboard</button><button data-t="data"><i>🐾</i>Ternak</button><button data-t="finance"><i>💰</i>Keuangan</button><button data-t="health"><i>🩺</i>Kesehatan</button><button data-t="more"><i>☰</i>Lainnya</button>
+</nav>
+<section id="home">
+<div class="card" id="onb"><div class="cardhead"><b>🚀 Mulai dalam 3 langkah</b><span class="muted" id="onbPct"></span></div><div class="track"><div class="fill" id="onbBar"></div></div><div id="onbSteps"></div>
+<button id="demoBtn" class="primary" style="width:100%;margin-top:12px" onclick="loadDemo()">🎁 Coba dengan data contoh</button><p class="notice">Data contoh berisi ternak, keuangan, jadwal, dan stok pakan agar kamu bisa melihat cara kerja aplikasi. Bisa dihapus kapan saja.</p></div>
+<div class="card hidden" id="demoBar"><div class="cardhead"><b>🎁 Sedang memakai data contoh</b><button class="danger mini" onclick="clearDemo()">Hapus data contoh</button></div><p class="notice" style="margin:0">Data yang kamu tambah sendiri tidak ikut terhapus.</p></div>
+
+<div class="dashboard-hero">
+  <div class="hero-top"><span>RINGKASAN HARI INI</span><span class="hero-live"><i></i> Dashboard aktif</span></div>
+  <div class="hero-main"><div><div class="hero-label">Populasi seluruh ternak</div><div class="hero-total"><span id="heroTotal">0</span><small>ekor / unit</small></div></div><div class="hero-mark">🐄</div></div>
+  <div class="hero-stats">
+    <div><small>Jenis ternak</small><b id="heroKinds">0</b></div>
+    <div><small>Jadwal aktif</small><b id="heroReminders">0</b></div>
+    <div><small>Jenis stok pakan</small><b id="heroFeed">0</b></div>
+  </div>
+  <div class="hero-actions"><button onclick="show('data')">＋ Tambah ternak</button><button onclick="show('finance')">Lihat keuangan →</button></div>
+</div>
+
+<div class="card tip" id="tipText"></div>
+<h2 class="section">Ringkasan peternakan</h2>
+<div class="grid">
+<div class="metric"><div class="ico">🐾</div><div class="label">Total ternak</div><b id="total">0</b><div class="hint">ekor / unit terdata</div></div>
+<div class="metric"><div class="ico">🤒</div><div class="label">Ternak sakit</div><b id="sick">0</b><div class="hint">perlu perhatian</div></div>
+<div class="metric"><div class="ico">💵</div><div class="label">Total pemasukan</div><b id="income">Rp0</b><div class="hint">akumulasi</div></div>
+<div class="metric"><div class="ico">🧾</div><div class="label">Total pengeluaran</div><b id="expense">Rp0</b><div class="hint">akumulasi</div></div>
+</div>
+<div class="card"><div class="cardhead"><b>🔔 Notifikasi</b><button class="mini" onclick="show('notif')">Lihat semua</button></div><div id="homeNotif" class="muted"></div></div>
+<div class="card"><div class="cardhead"><b>📊 Kondisi keuangan</b><span class="muted">Akumulasi</span></div>
+<div class="balance"><span>Pemasukan</span><b id="income2" class="green">Rp0</b></div><div class="balance"><span>Pengeluaran</span><b id="expense2" class="red">Rp0</b></div><div class="balance"><span>Selisih kas sementara</span><b id="net">Rp0</b></div>
+<div class="cardhead"><b>🧾 Hutang & piutang</b><button class="mini" onclick="show('debts')">Kelola</button></div><div class="balance"><span>Total hutang belum lunas</span><b id="homeDebt" class="red">Rp0</b></div><div class="balance"><span>Total piutang belum diterima</span><b id="homeReceivable" class="green">Rp0</b></div>
+<p class="notice">Selisih kas = pemasukan − pengeluaran yang tercatat, bukan laba bersih akuntansi.</p></div>
+<div class="card"><div class="cardhead"><b>🏠 Kandang</b><span class="muted" id="kCount">0 kandang</span></div><div id="kandangList" class="muted"></div></div>
+<div class="card"><div class="cardhead"><b>🐄 Komposisi jenis ternak</b><span class="muted" id="speciesCount">0 jenis</span></div><div id="species" class="muted"></div></div>
+<div class="card"><div class="cardhead"><b>⚡ Aksi cepat</b></div><div class="quick">
+<button onclick="show('data')"><span>➕</span><span>Tambah ternak</span></button><button onclick="show('finance')"><span>💸</span><span>Catat transaksi</span></button><button onclick="show('health')"><span>💉</span><span>Catat kesehatan</span></button><button onclick="show('charts')"><span>📈</span><span>Grafik</span></button></div></div>
+<div class="card"><div class="cardhead"><b>🕘 Aktivitas terbaru</b></div><div id="recent" class="muted"></div></div>
+</section>
+
+<section id="data" class="hidden"><h2 class="section">Data ternak</h2>
+<div class="card"><div class="cardhead"><b>Daftar ternak</b><span class="muted" id="animalCount"></span></div><div class="two" style="margin-bottom:10px"><input id="aq" placeholder="🔍 Cari nama / tag / kandang" oninput="render()"><select id="af" onchange="render()"><option value="">Semua status</option><option value="sehat">Sehat</option><option value="sakit">Sakit</option><option value="perawatan">Dirawat</option></select></div><div id="animalList" class="muted"></div></div>
+<div class="card"><div class="cardhead"><b>📤 Riwayat ternak keluar</b><span class="muted" id="outCount"></span></div><div id="outList" class="muted"></div></div>
+<div class="card"><div class="cardhead"><b>➕ Tambah ternak</b></div><form id="animalForm">
+<label>Jenis ternak</label><select id="kind"><option>Sapi</option><option>Kerbau</option><option>Kambing</option><option>Domba</option><option>Ayam</option><option>Ayam Petelur</option><option>Bebek</option><option>Burung</option><option>Ikan</option><option>Lele</option><option>Babi</option><option>Kelinci</option><option>Lainnya</option></select>
+<label>Nama / identitas</label><input id="groupName" placeholder="Contoh: Si Bleki">
+<div class="two"><div><label>No. tag</label><input id="tag" placeholder="A-012"></div><div><label>Kandang</label><input id="kandang" placeholder="Kandang A"></div></div>
+<div class="two"><div><label>Jenis kelamin</label><select id="sex"><option>Jantan</option><option>Betina</option><option>Campur</option></select></div><div><label>Tanggal lahir</label><input id="birth" type="date"></div></div>
+<div class="two"><div><label>Berat (kg)</label><input id="aw" type="number" min="0" step="0.1"></div><div><label>Jumlah (1 = individu)</label><input id="qty" type="number" min="1" value="1" required></div></div>
+<div class="two"><div><label>Induk (betina)</label><select id="dam"></select></div><div><label>Pejantan</label><select id="sire"></select></div></div><label>Foto</label><input id="photo" type="file" accept="image/*"><label>Catatan</label><textarea id="notes" placeholder="Ras, asal, kondisi..."></textarea>
+<button class="primary" type="submit">+ Simpan data ternak</button></form></div>
+</section>
+
+<section id="finance" class="hidden"><h2 class="section">Keuangan</h2>
+<div class="two"><button class="primary mini" onclick="show('finance')">📊 Ringkasan & transaksi</button><button class="mini" onclick="show('debts')">🧾 Hutang / Piutang</button></div>
+<label>Periode laporan</label><select id="fPeriod"><option value="m">Bulan ini</option><option value="q">3 bulan terakhir</option><option value="y">Tahun ini</option><option value="a">Semua</option></select>
+<div class="grid" style="margin-top:12px">
+<div class="metric"><div class="ico">💵</div><div class="label">Pemasukan</div><b id="fInc" class="green">Rp0</b><div class="hint">periode terpilih</div></div>
+<div class="metric"><div class="ico">🧾</div><div class="label">Pengeluaran</div><b id="fExp" class="red">Rp0</b><div class="hint">periode terpilih</div></div>
+<div class="metric"><div class="ico">📈</div><div class="label">Laba bersih</div><b id="fProfit">Rp0</b><div class="hint" id="fMargin"></div></div>
+<div class="metric"><div class="ico">🏦</div><div class="label">Arus kas bersih</div><b id="fCash">Rp0</b><div class="hint">kas masuk − kas keluar</div></div>
+</div>
+<div class="card"><div class="cardhead"><b>💧 Arus kas</b><span class="muted">periode terpilih</span></div>
+<div class="balance"><span>Kas masuk <small class="muted">(pemasukan + piutang diterima)</small></span><b id="cfIn" class="green"></b></div>
+<div class="balance"><span>Kas keluar <small class="muted">(pengeluaran + hutang dibayar)</small></span><b id="cfOut" class="red"></b></div>
+<div class="balance"><span><b>Arus kas bersih</b></span><b id="cfNet"></b></div>
+<div class="balance"><span><b>Saldo kas kumulatif</b></span><b id="cfSaldo"></b></div>
+<h2 class="section" style="font-size:14px">Kas masuk vs keluar (6 bulan)</h2><div id="cfChart"></div><div class="muted">■ <span class="green">Kas masuk</span> &nbsp; ■ <span class="red">Kas keluar</span></div>
+<div id="cfMonths" style="margin-top:8px"></div>
+<p class="notice">Hutang/piutang baru dihitung sebagai kas saat dibayar/diterima. Jangan catat hal yang sama dua kali di Transaksi dan Hutang/Piutang.</p></div>
+<div class="card"><div class="cardhead"><b>📑 Laporan laba rugi</b><span class="muted">periode terpilih</span></div><div id="plReport"></div><p class="notice">Laba bersih = pemasukan − pengeluaran tercatat (termasuk pembelian ternak).</p></div>
+<div class="card"><div class="cardhead"><b>➕ Catat transaksi</b></div><form id="financeForm"><label>Jenis transaksi</label><select id="txType"><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select>
+<div class="two"><div><label>Kategori</label><select id="txCat"></select></div><div><label>Tanggal</label><input id="txDate" type="date"></div></div>
+<label>Keterangan</label><input id="txNote" placeholder="Contoh: Jual sapi / beli pakan" required><label>Nominal (Rp)</label><input id="txAmount" type="number" min="1" placeholder="50000" required>
+<button class="primary" type="submit">+ Simpan transaksi</button></form></div>
+<div class="two" style="margin-top:12px"><button onclick="exportCSV()">📄 Ekspor Excel (CSV)</button><button onclick="printReport()">🖨️ Laporan PDF</button></div>
+<div class="card"><div class="cardhead"><b>Riwayat transaksi</b><span class="muted" id="txCount"></span></div><div id="txList" class="muted"></div></div>
+</section>
+
+<section id="debts" class="hidden"><h2 class="section">Keuangan</h2>
+<div class="two" style="margin-bottom:12px"><button class="mini" onclick="show('finance')">📊 Ringkasan & transaksi</button><button class="primary mini" onclick="show('debts')">🧾 Hutang / Piutang</button></div>
+<div class="grid">
+<div class="metric"><div class="ico">📤</div><div class="label">Hutang belum lunas</div><b id="debtTotal">Rp0</b><div class="hint">Yang harus dibayar</div></div>
+<div class="metric"><div class="ico">📥</div><div class="label">Piutang belum diterima</div><b id="receivableTotal">Rp0</b><div class="hint">Yang harus diterima</div></div>
+</div>
+<div class="card"><div class="cardhead"><b>➕ Catat hutang / piutang</b></div><form id="debtForm">
+<label>Jenis catatan</label><select id="debtType"><option value="hutang">Hutang — saya harus membayar</option><option value="piutang">Piutang — saya harus menerima</option></select>
+<label>Nama orang / perusahaan</label><input id="debtParty" placeholder="Contoh: Toko pakan Makmur" required>
+<label>Keterangan</label><input id="debtNote" placeholder="Contoh: Pembelian pakan 5 karung" required>
+<div class="two"><div><label>Nominal (Rp)</label><input id="debtAmount" type="number" min="1" placeholder="500000" required></div><div><label>Tanggal transaksi</label><input id="debtDate" type="date" required></div></div>
+<label>Jatuh tempo</label><input id="debtDue" type="date">
+<button class="primary" type="submit">+ Simpan catatan</button></form></div>
+<div class="card"><div class="cardhead"><b>📋 Daftar hutang & piutang</b><span class="muted" id="debtCount"></span></div>
+<div class="two"><button id="debtFilterAll" class="primary mini" onclick="setDebtFilter('all')">Semua</button><button id="debtFilterHutang" class="mini" onclick="setDebtFilter('hutang')">Hutang</button><button id="debtFilterPiutang" class="mini" onclick="setDebtFilter('piutang')">Piutang</button><button id="debtFilterOpen" class="mini" onclick="setDebtFilter('open')">Belum lunas</button></div>
+<div id="debtList" class="muted" style="margin-top:10px"></div></div>
+<p class="notice">Catatan hutang dan piutang tersimpan di perangkat ini. Sertakan dalam backup berkala melalui menu Pengaturan.</p>
+</section>
+
+<section id="health" class="hidden"><h2 class="section">Kesehatan & perawatan</h2>
+<div class="card"><div class="cardhead"><b>🤒 Ternak sakit / dirawat</b></div><div id="sickList" class="muted"></div></div>
+<div class="card"><div class="cardhead"><b>📝 Catat kesehatan / jadwal</b></div><form id="hForm">
+<label>Ternak</label><select id="hAnimal"></select>
+<label>Jenis</label><select id="hType"><option>Vaksin</option><option>Obat / pengobatan</option><option>Sakit</option><option>Sembuh</option><option>Kawin / IB</option><option>Jadwal vaksin</option><option>Jadwal kawin</option></select>
+<div class="two"><div><label>Tanggal</label><input id="hDate" type="date"></div><div><label>Pengingat berikutnya</label><input id="hNext" type="date"></div></div>
+<label>Catatan</label><input id="hNote" placeholder="Gejala, nama obat, pejantan..."><button class="primary" type="submit">+ Simpan</button></form>
+<p class="notice">Pilih "Jadwal vaksin/kawin" untuk hanya membuat pengingat pada tanggal terpilih.</p></div>
+<div class="card"><div class="cardhead"><b>🗓️ Jadwal & pengingat</b></div><div id="remList" class="muted"></div></div>
+<div class="card"><div class="cardhead"><b>🌾 Stok pakan</b></div><div id="feedList" class="muted"></div>
+<form id="fForm"><div class="two"><div><label>Nama pakan</label><input id="fName" required placeholder="Konsentrat"></div><div><label>Satuan</label><input id="fUnit" value="kg"></div><div><label>Stok</label><input id="fQty" type="number" min="0" required></div><div><label>Batas minimum</label><input id="fMin" type="number" min="0" value="0"></div></div><button class="primary" type="submit">+ Tambah stok</button></form></div>
+</section>
+
+<section id="more" class="hidden"><h2 class="section">Lainnya</h2><div class="menu">
+<button onclick="show('plans')"><span style="font-size:24px">⭐</span><span><b>Paket Gratis & Pro</b><div class="muted">Lihat pilihan paket dan harga Pro</div></span></button>
+<button onclick="show('prod')"><span style="font-size:24px">🥚</span><span><b>Produksi harian</b><div class="muted">Telur, panen ikan, susu, FCR</div></span></button>
+<button onclick="show('calc')"><span style="font-size:24px">🧮</span><span><b>Kalkulator pakan & panen</b><div class="muted">Kebutuhan pakan & estimasi waktu panen</div></span></button>
+<button onclick="show('charts')"><span style="font-size:24px">📈</span><span><b>Grafik & analisis</b><div class="muted">Pertumbuhan, keuntungan, pengeluaran, penjualan</div></span></button>
+<button onclick="show('notif')"><span style="font-size:24px">🔔</span><span><b>Pusat notifikasi</b><div class="muted">Vaksin, kawin, stok pakan, ternak sakit</div></span></button>
+<button onclick="show('settings')"><span style="font-size:24px">⚙️</span><span><b>Pengaturan</b><div class="muted">Profil, akun, backup, tampilan</div></span></button></div></section>
+
+<section id="prod" class="hidden"><button class="outline mini" onclick="show('more')">← Lainnya</button><h2 class="section">Produksi harian</h2>
+<div class="grid"><div class="metric"><div class="ico">🥚</div><div class="label">Telur 7 hari</div><b id="pEgg">0</b><div class="hint" id="pPct"></div></div><div class="metric"><div class="ico">🐟</div><div class="label">Panen ikan 30 hari</div><b id="pHar">0 kg</b><div class="hint" id="pFcr"></div></div></div>
+<div class="card"><div class="cardhead"><b>📅 Produksi telur 7 hari</b></div><div id="pChart"></div></div>
+<div class="card"><div class="cardhead"><b>➕ Catat produksi</b></div><form id="pdForm"><div class="two"><div><label>Jenis</label><select id="pdType"><option value="telur">Telur (butir)</option><option value="ikan">Panen ikan (kg)</option><option value="susu">Susu (liter)</option><option value="pakan">Pakan terpakai (kg)</option></select></div><div><label>Tanggal</label><input id="pdDate" type="date"></div></div><div class="two"><div><label>Jumlah</label><input id="pdQty" type="number" min="0" step="0.1" required></div><div><label>Nilai jual (Rp, opsional)</label><input id="pdVal" type="number" min="0"></div></div><label>Kandang / catatan</label><input id="pdNote" placeholder="Kandang C"><button class="primary">+ Simpan</button></form><p class="notice">Jika nilai jual diisi, otomatis tercatat sebagai pemasukan (Hasil produksi). FCR = pakan terpakai ÷ panen.</p></div>
+<div class="card"><div class="cardhead"><b>Riwayat produksi</b></div><div id="pdList" class="muted"></div></div></section>
+<section id="calc" class="hidden"><button class="outline mini" onclick="show('more')">← Lainnya</button><h2 class="section">Kalkulator pakan & panen</h2>
+<div class="card"><label>Ambil dari ternak (opsional)</label><select id="cAn" onchange="cFill()"></select>
+<div class="two"><div><label>Jenis</label><select id="cKind"></select></div><div><label>Jumlah ekor</label><input id="cN" type="number" min="1" value="1"></div><div><label>Berat rata-rata (kg)</label><input id="cW" type="number" step="0.1"></div><div><label>Target berat (kg)</label><input id="cT" type="number" step="0.1"></div><div><label>Pertambahan/hari (gram)</label><input id="cG" type="number"></div><div><label>Harga jual /kg (Rp)</label><input id="cP" type="number"></div></div>
+<button class="primary" onclick="runCalc()">Hitung</button><div id="cOut" style="margin-top:12px"></div><p class="notice">Perkiraan umum. Sesuaikan dengan anjuran dokter hewan/penyuluh setempat.</p></div></section>
+
+<section id="charts" class="hidden"><button class="outline mini" onclick="show('more')">← Lainnya</button><h2 class="section">Grafik & analisis</h2>
+<div class="card"><div class="cardhead"><b>🐾 Pertumbuhan berat</b></div><select id="gAnimal"></select><div id="chGrowth"></div></div>
+<div class="card"><div class="cardhead"><b>💰 Pemasukan vs pengeluaran</b><select id="gRange" style="width:auto;padding:7px 9px;font-size:12px"><option value="6">6 bulan</option><option value="12">12 bulan</option></select></div><div id="chFlow"></div><div class="muted">■ <span class="green">Pemasukan</span> &nbsp; ■ <span class="red">Pengeluaran</span></div></div>
+<div class="card"><div class="cardhead"><b>📈 Keuntungan per bulan</b></div><div id="chProfit"></div></div>
+<div class="card"><div class="cardhead"><b>🧾 Pengeluaran per kategori</b></div><div id="chExp"></div></div>
+<div class="card"><div class="cardhead"><b>🛒 Penjualan</b><span class="muted">ternak & hasil</span></div><div id="chSales"></div><div class="muted">■ <span class="green">Penjualan ternak</span> &nbsp; ■ <span style="color:#d49a1f">Hasil produksi</span></div></div>
+</section>
+
+<section id="notif" class="hidden"><button class="outline mini" onclick="show('more')">← Lainnya</button><h2 class="section">Pusat notifikasi</h2><div class="card" id="notifList"></div></section>
+
+<section id="plans" class="hidden"><button class="outline mini" onclick="show('more')">← Lainnya</button><h2 class="section">Paket SI TERNAK</h2>
+<div class="plan-hero"><div class="muted" style="color:#d3e8d9">PAKET AKUN SAAT INI</div><div style="font-size:23px;font-weight:850;margin:5px 0" id="currentPlanName">Gratis</div><div style="font-size:12px;color:#d3e8d9" id="currentPlanStatus">Kamu dapat menggunakan fitur dasar tanpa biaya.</div></div>
+<div class="card"><h3 style="margin:0 0 8px">🆓 Gratis selamanya</h3><span class="plan-tag">Rp0</span><ul><li>Dashboard dan ringkasan peternakan</li><li>Data ternak dan profil hewan</li><li>Catatan kelahiran, kematian, pembelian, dan penjualan</li><li>Keuangan, stok pakan, kesehatan, dan pengingat</li><li>Pencatatan produksi dan laporan dasar</li><li>Backup data manual</li></ul><button class="outline" onclick="chooseFreePlan()">Gunakan paket Gratis</button></div>
+<div class="plan-grid">
+<div class="plan-card"><span class="plan-tag">PRO 3 BULAN</span><h3>Pro 3 Bulan</h3><div class="plan-price">Rp10.000</div><div class="muted">Masa aktif 3 bulan</div><ul><li>Fitur lanjutan SI TERNAK Pro</li><li>Analisis dan laporan lebih lengkap</li><li>Fitur sinkronisasi cloud setelah layanan diaktifkan</li></ul><button class="primary" onclick="requestPro('3 bulan',10000)">Pilih Pro 3 Bulan</button></div>
+<div class="plan-card"><span class="plan-tag">PRO 6 BULAN</span><h3>Pro 6 Bulan</h3><div class="plan-price">Rp23.000</div><div class="muted">Masa aktif 6 bulan</div><ul><li>Semua fasilitas paket Pro</li><li>Masa aktif lebih panjang</li><li>Dukungan fitur lanjutan</li></ul><button class="primary" onclick="requestPro('6 bulan',23000)">Pilih Pro 6 Bulan</button></div>
+<div class="plan-card"><span class="plan-tag">PRO 1 TAHUN</span><h3>Pro 1 Tahun</h3><div class="plan-price">Rp35.000</div><div class="muted">Masa aktif 12 bulan</div><ul><li>Semua fasilitas paket Pro</li><li>Pilihan paling hemat per bulan</li><li>Masa aktif 1 tahun</li></ul><button class="primary" onclick="requestPro('1 tahun',35000)">Pilih Pro 1 Tahun</button></div>
+</div>
+<div class="card"><b>ℹ️ Informasi berlangganan</b><p class="notice" style="margin-bottom:0">Pilihan paket dan harga sudah ditampilkan. Pembayaran otomatis, verifikasi admin, serta penguncian fitur khusus Pro belum dihubungkan. Saat ini fitur yang sudah ada tetap dapat digunakan; memilih paket belum memotong saldo atau mengaktifkan Pro. Metode pembayaran dan verifikasi admin perlu disiapkan terlebih dahulu.</p><div id="proRequestStatus" class="muted" style="margin-top:10px"></div></div>
+</section>
+
+<section id="settings" class="hidden"><button class="outline mini" onclick="show('more')">← Lainnya</button><h2 class="section">Pengaturan</h2>
+<div class="card"><div class="cardhead"><b>🏡 Profil peternakan</b></div><form id="pForm"><label>Nama peternakan</label><input id="pFarm"><label>Pemilik</label><input id="pOwner"><label>Lokasi</label><input id="pLoc"><button class="primary">Simpan profil</button></form></div>
+<div class="card"><div class="cardhead"><b>👤 Akun</b></div><div id="acct"></div><button class="danger" style="width:100%;margin-top:12px" onclick="logout()">Keluar</button></div>
+<div class="card"><div class="cardhead"><b>☁️ Sinkron cloud</b></div><div id="syncSt" class="muted"></div><button class="mini" style="margin-top:8px" onclick="syncNow()">Sinkronkan sekarang</button></div>
+<div class="card"><div class="cardhead"><b>📲 Pasang aplikasi</b></div><button id="pwaBtn" class="primary hidden" style="width:100%" onclick="pwaInstall()">Pasang di layar utama</button><p class="notice">Di iPhone: buka lewat Safari, tekan Bagikan, lalu "Tambah ke Layar Utama".</p></div>
+<div class="card"><div class="cardhead"><b>💾 Backup data</b></div><div class="two"><button onclick="exportData()">⬇️ Ekspor JSON</button><button onclick="$('imp').click()">⬆️ Impor</button></div><input id="imp" type="file" accept=".json" class="hidden"><button class="danger" style="width:100%;margin-top:10px" onclick="resetAll()">Hapus semua data</button><p class="notice">Data tersimpan di perangkat ini. Ekspor berkala agar tidak hilang.</p></div>
+<div class="card"><div class="cardhead"><b>🎨 Tampilan</b></div><label>Tema</label><select id="sTheme"><option value="auto">Ikuti perangkat</option><option value="light">Terang</option><option value="dark">Gelap</option></select><label>Ukuran teks</label><select id="sSize"><option value="1">Normal</option><option value="1.1">Besar</option><option value="1.2">Sangat besar</option></select></div>
+</section>
+<button id="fab" class="fab" onclick="fabOpen()" aria-label="Tambah cepat">＋</button>
+<div id="modal" class="modal hidden"><div class="sheet" id="sheet"></div></div>
+</main>
+<footer id="appFooter" class="app-hidden">SI TERNAK · Gratis & Pro<br><b style="color:#174d35">Developer: Nugraha Farm Media</b></footer>
+<!-- Firebase compat SDK. Isi konfigurasi Firebase milik aplikasi sebelum mengaktifkan Login Google. -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyC_246Ah_MXu1TIM0ih8vKF24G7_Nb9O8E",
+  authDomain: "si-ternak.firebaseapp.com",
+  projectId: "si-ternak",
+  storageBucket: "si-ternak.firebasestorage.app",
+  messagingSenderId: "74211633094",
+  appId: "1:74211633094:web:c939817ee8cf3e8de834c7",
+  measurementId: "G-HG3F9T38FM"
+};
+
+// Splash screen hanya tampil saat aplikasi pertama dibuka.
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('splashScreen')?.classList.add('done'),2200);
+});
+
+const loginScreen=document.getElementById('loginScreen');
+const appParts=['appHeader','appMain','appFooter'];
+function enterApp(mode, displayName='Peternak'){
+  document.getElementById('profileSetup').classList.add('hidden');
+  loginScreen.classList.add('app-hidden');
+  appParts.forEach(id=>document.getElementById(id).classList.remove('app-hidden'));
+  const welcome=document.querySelector('.welcome h2');
+  if(welcome) welcome.textContent=`Selamat datang, ${displayName}! 👋`;
+  if(mode==='guest') localStorage.setItem('siTernakMode','guest');
+  if(typeof renderSettings==='function') renderSettings();
+} 
+function showProfileSetup(user, saved={}){
+  loginScreen.classList.add('app-hidden');
+  appParts.forEach(id=>document.getElementById(id).classList.add('app-hidden'));
+  const panel=document.getElementById('profileSetup');panel.classList.remove('hidden');
+  document.getElementById('profileGoogleInfo').textContent=user.email||'Akun Google terhubung';
+  document.getElementById('setupDisplayName').value=saved.displayName||user.displayName||'';
+  document.getElementById('setupUsername').value=saved.username||'';
+  panel.dataset.uid=user.uid;
+}
+function profileError(message){const e=document.getElementById('profileSetupError');e.textContent=message;e.style.display='block';}
+
+function showLoginError(message){const el=document.getElementById('loginError');el.textContent=message;el.style.display='block';}
+document.getElementById('guestLogin').addEventListener('click',()=>enterApp('guest'));
+const firebaseConfigReady=Boolean(firebaseConfig.apiKey && firebaseConfig.authDomain && firebaseConfig.projectId && firebaseConfig.appId);
+if(firebaseConfigReady && window.firebase && !firebase.apps.length) firebase.initializeApp(firebaseConfig);
+
+// Pada HP, alur redirect biasanya lebih andal daripada popup.
+document.getElementById('googleLogin').addEventListener('click',async()=>{
+  if(location.protocol==='file:'){showLoginError('Login Google tidak bisa dari file lokal (file://). Buka lewat alamat web (https://) yang domainnya sudah didaftarkan di Firebase.');return;}
+  if(/FBAN|FBAV|Instagram|Line\/|; wv\)|WhatsApp/i.test(navigator.userAgent)){showLoginError('Google menolak login dari browser bawaan aplikasi (WhatsApp/Instagram/Facebook). Buka link ini di Chrome atau Safari.');return;}
+  if(!firebaseConfigReady || !window.firebase){showLoginError('Firebase belum termuat. Periksa koneksi internet lalu muat ulang halaman.');return;}
+  const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
+  try{ await firebase.auth().signInWithPopup(provider); }
+  catch(error){
+    if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment'].includes(error.code)){
+      try{await firebase.auth().signInWithRedirect(provider);return;}catch(e2){error=e2;}
+    }
+    const msg={
+      'auth/unauthorized-domain':'Domain website ini belum diizinkan. Tambahkan di Firebase Console > Authentication > Settings > Authorized domains: '+location.hostname,
+      'auth/operation-not-allowed':'Penyedia Google belum diaktifkan di Firebase Console > Authentication > Sign-in method.',
+      'auth/popup-closed-by-user':'Jendela login ditutup sebelum selesai. Coba lagi.',
+      'auth/cancelled-popup-request':'Login dibatalkan. Coba lagi.',
+      'auth/network-request-failed':'Koneksi internet bermasalah. Coba lagi.'
+    }[error.code];
+    showLoginError((msg||'Login gagal.')+' ('+(error.code||error.message)+')');
+  }
+});
+
+// Pulihkan hasil login redirect dan sesi yang masih aktif.
+if(firebaseConfigReady && window.firebase){
+  firebase.auth().getRedirectResult().catch(error=>{
+    console.error('Login Google:',error);
+    showLoginError('Login Google belum berhasil. Pastikan penyedia Google sudah diaktifkan di Firebase Authentication dan domain website sudah diizinkan. ('+(error.code||'error')+')');
+  });
+  firebase.auth().onAuthStateChanged(async user=>{
+    if(user){
+      localStorage.removeItem('siTernakMode');
+      try{
+        const ref=firebase.firestore().collection('users').doc(user.uid);
+        const snap=await ref.get();
+        const profile=snap.exists?(snap.data().profile||{}):{};
+        if(profile.username){
+          window.siTernakProfile=profile;
+          enterApp('google',profile.displayName||user.displayName||'Peternak');
+        }else showProfileSetup(user,profile);
+      }catch(err){
+        console.error('Gagal memuat profil:',err);
+        showLoginError('Login berhasil, tetapi profil belum bisa diperiksa. Periksa koneksi dan aturan Firestore. ('+(err.code||'error')+')');
+      }
+    } else if(localStorage.getItem('siTernakMode')==='guest') enterApp('guest');
+  });
+} else if(localStorage.getItem('siTernakMode')==='guest') {
+  enterApp('guest');
+}
+
+const $=id=>document.getElementById(id);
+$('profileSetupForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const user=window.firebase&&firebase.apps.length?firebase.auth().currentUser:null;
+  if(!user){profileError('Sesi Google tidak ditemukan. Silakan login kembali.');return;}
+  const displayName=$('setupDisplayName').value.trim();
+  const username=$('setupUsername').value.trim().toLowerCase();
+  if(displayName.length<2){profileError('Nama minimal 2 karakter.');return;}
+  if(!/^[a-z0-9_]{3,20}$/.test(username)){profileError('Username 3–20 karakter, hanya huruf kecil, angka, dan garis bawah.');return;}
+  const btn=$('saveProfileSetup');btn.disabled=true;btn.textContent='Memeriksa username...';$('profileSetupError').style.display='none';
+  try{
+    const db=firebase.firestore(),userRef=db.collection('users').doc(user.uid),nameRef=db.collection('usernames').doc(username);
+    await db.runTransaction(async tx=>{
+      const [nameSnap,userSnap]=await Promise.all([tx.get(nameRef),tx.get(userRef)]);
+      const existing=userSnap.exists?(userSnap.data().profile||{}):{};
+      if(nameSnap.exists && nameSnap.data().uid!==user.uid) throw new Error('USERNAME_TAKEN');
+      if(existing.username && existing.username!==username) throw new Error('USERNAME_ALREADY_SET');
+      tx.set(nameRef,{uid:user.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+      tx.set(userRef,{profile:{displayName,username,email:user.email||'',photoURL:user.photoURL||'',createdAt:existing.createdAt||firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()}},{merge:true});
+    });
+    if(user.displayName!==displayName) await user.updateProfile({displayName});
+    window.siTernakProfile={displayName,username,email:user.email||'',photoURL:user.photoURL||''};
+    enterApp('google',displayName);
+  }catch(err){
+    console.error('Simpan profil:',err);
+    if(err.message==='USERNAME_TAKEN') profileError('Username sudah digunakan. Coba nama lain.');
+    else if(err.message==='USERNAME_ALREADY_SET') profileError('Akun ini sudah memiliki username. Hubungi dukungan jika ingin menggantinya.');
+    else profileError('Profil belum tersimpan. Pastikan Firestore aktif dan Security Rules sudah dipasang. ('+(err.code||err.message)+')');
+  }finally{btn.disabled=false;btn.textContent='Simpan dan masuk ke SI TERNAK';}
+});
+const L=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+let animals=L('siTernakAnimals',[]),txs=L('siTernakTxs',[]),debts=L('siTernakDebts',[]),rem=L('siTernakRem',[]),feed=L('siTernakFeed',[]),prof=L('siTernakProf',{}),pref=L('siTernakPref',{theme:'auto',size:'1'});
+delete prof.phone;debts=debts.map(d=>({...d,paid:Number(d.paid)||0,amount:Number(d.amount)||0}));
+animals.forEach(a=>{a.hist=a.hist||[];a.wts=a.wts||[];a.health=a.health||'sehat';a.kandang=a.kandang??a.name;a.qty=a.qty||1});
+const EM={Sapi:'🐄',Kerbau:'🐃',Kambing:'🐐',Domba:'🐑',Ayam:'🐔',Bebek:'🦆',Burung:'🐦',Ikan:'🐟',Lele:'🐟','Ayam Petelur':'🐔',Babi:'🐖',Kelinci:'🐇'};
+const KEYS={siTernakAnimals:()=>animals,siTernakTxs:()=>txs,siTernakDebts:()=>debts,siTernakRem:()=>rem,siTernakFeed:()=>feed,siTernakProf:()=>prof,siTernakPref:()=>pref,siTernakProd:()=>prod,siTernakOut:()=>out};
+const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const dd=d=>d?new Date(d+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'–';
+const daysTo=d=>Math.round((new Date(d+'T00:00')-new Date(today()+'T00:00'))/864e5);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cw=a=>a.wts.length?a.wts[a.wts.length-1].w:null;
+const txMonth=t=>(t.iso||new Date(t.id).toISOString()).slice(0,7);
+const short=n=>n>=1e6?(n/1e6).toFixed(1)+'jt':n>=1e3?Math.round(n/1e3)+'rb':Math.round(n);
+function age(b){if(!b)return '–';const m=Math.max(0,Math.floor((Date.now()-new Date(b))/2.63e9));return m<1?'< 1 bln':(m>=12?Math.floor(m/12)+' thn ':'')+(m%12?m%12+' bln':'')}
+$('today').textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+function saveLocal(){for(const k in KEYS)localStorage.setItem(k,JSON.stringify(KEYS[k]()))}function save(){saveLocal();schedulePush();render()}
+
+/* Keuangan lengkap */
+const txIso=t=>t.iso||new Date(t.id).toISOString().slice(0,10);
+function periodStart(){const v=$('fPeriod').value,d=new Date();if(v==='m')return today().slice(0,8)+'01';if(v==='q'){d.setDate(1);d.setMonth(d.getMonth()-2);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-01'}if(v==='y')return d.getFullYear()+'-01-01';return ''}
+function cashEvents(){const e=txs.map(t=>({d:txIso(t),v:t.type==='income'?t.amount:-t.amount}));debts.forEach(x=>(x.payments||(x.paid?[{date:x.date,amount:x.paid}]:[])).forEach(p=>e.push({d:p.date,v:x.type==='piutang'?p.amount:-p.amount})));return e}
+const sgn=n=>(n<0?'−':'')+rupiah(Math.abs(n)),cls=n=>n>=0?'green':'red';
+function renderFinance(){const st=periodStart(),ok=d=>!st||d>=st,T=txs.filter(t=>ok(txIso(t))),S=ty=>T.filter(t=>t.type===ty).reduce((s,t)=>s+t.amount,0),inc=S('income'),exp=S('expense'),laba=inc-exp;
+$('fInc').textContent=rupiah(inc);$('fExp').textContent=rupiah(exp);$('fProfit').textContent=sgn(laba);$('fProfit').className=cls(laba);$('fMargin').textContent=inc?'margin '+Math.round(laba/inc*100)+'%':'belum ada pemasukan';
+const all=cashEvents(),ev=all.filter(e=>ok(e.d)),kin=ev.filter(e=>e.v>0).reduce((s,e)=>s+e.v,0),kout=-ev.filter(e=>e.v<0).reduce((s,e)=>s+e.v,0),net=kin-kout,saldo=all.reduce((s,e)=>s+e.v,0);
+$('fCash').textContent=sgn(net);$('fCash').className=cls(net);$('cfIn').textContent=rupiah(kin);$('cfOut').textContent=rupiah(kout);$('cfNet').textContent=sgn(net);$('cfNet').className=cls(net);$('cfSaldo').textContent=sgn(saldo);$('cfSaldo').className=cls(saldo);
+const ms=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);ms.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'))}
+const mi=ms.map(m=>all.filter(e=>e.d.slice(0,7)===m&&e.v>0).reduce((s,e)=>s+e.v,0)),mo=ms.map(m=>-all.filter(e=>e.d.slice(0,7)===m&&e.v<0).reduce((s,e)=>s+e.v,0));
+bars($('cfChart'),ms.map(m=>BL[+m.slice(5)-1]),[mi,mo],['#39865b','#d4614f']);
+$('cfMonths').innerHTML=ms.map((m,i)=>`<div class="balance"><span>${BL[+m.slice(5)-1]} <small class="muted">saldo ${sgn(all.filter(e=>e.d.slice(0,7)<=m).reduce((s,e)=>s+e.v,0))}</small></span><b class="${cls(mi[i]-mo[i])}">${sgn(mi[i]-mo[i])}</b></div>`).join('');
+const grp=ty=>{const o={};T.filter(t=>t.type===ty).forEach(t=>o[t.cat||'Lainnya']=(o[t.cat||'Lainnya']||0)+t.amount);return Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="balance"><span>${esc(k)}</span><span>${rupiah(v)}</span></div>`).join('')||'<div class="muted">Belum ada data.</div>'};
+$('plReport').innerHTML=`<b class="green">Pemasukan</b>${grp('income')}<div class="balance"><b>Total pemasukan</b><b class="green">${rupiah(inc)}</b></div><b class="red" style="display:block;margin-top:10px">Pengeluaran</b>${grp('expense')}<div class="balance"><b>Total pengeluaran</b><b class="red">${rupiah(exp)}</b></div><div class="balance"><b>Laba bersih</b><b class="${cls(laba)}">${sgn(laba)}</b></div>`}
+$('fPeriod').onchange=renderFinance;
+
+/* Onboarding & data contoh */
+function renderOnb(){const demo=[animals,txs,rem,feed,debts].some(l=>l.some(x=>x.demo));
+const st=[[animals.some(a=>!a.demo),'Tambah ternak pertamamu',"show('data')"],[txs.some(t=>!t.demo),'Catat pemasukan / pengeluaran',"show('finance')"],[!!prof.farm,'Isi profil peternakan',"show('settings')"]],n=st.filter(s=>s[0]).length;
+$('onb').classList.toggle('hidden',n===3);$('onbPct').textContent=n+'/3';$('onbBar').style.width=Math.max(4,n/3*100)+'%';
+$('onbSteps').innerHTML=st.map(s=>`<div class="item"><span>${s[0]?'✅':'⬜'} ${s[1]}</span>${s[0]?'':`<button class="mini" onclick="${s[2]}">Mulai</button>`}</div>`).join('');
+$('demoBtn').classList.toggle('hidden',!!(demo||animals.length||txs.length));$('demoBar').classList.toggle('hidden',!demo)}
+function loadDemo(){if(animals.length||txs.length)return;let i=Date.now();const id=()=>++i,D=n=>{const d=new Date();d.setDate(d.getDate()+n);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const A=(kind,name,tag,kandang,sex,bd,qty,ws,health,hist,notes)=>({id:id(),demo:1,kind,name,tag,kandang,sex,birth:D(-bd),qty,notes,photo:'',health,hist:[{d:D(-120),t:'Terdaftar',n:'Data contoh'},...hist],wts:ws.map((w,k)=>({d:D(-30*(ws.length-1-k)),w})),date:new Date().toLocaleDateString('id-ID')});
+const a1=A('Sapi','Si Bleki','A-01','Kandang A','Jantan',730,1,[280,298,315,330,345],'sehat',[{d:D(-40),t:'Vaksin',n:'PMK'}],'Sapi limosin (contoh)'),a2=A('Sapi','Manis','A-02','Kandang A','Betina',900,1,[300,305,303,298],'sakit',[{d:D(-2),t:'Sakit',n:'Demam, nafsu makan turun'}],'Sapi PO (contoh)'),a3=A('Kambing','Kambing Etawa','B-01','Kandang B','Campur',365,12,[28,30,32],'sehat',[],'Kelompok 12 ekor'),a4=A('Ayam','Ayam Petelur','C-01','Kandang C','Betina',200,150,[1.6,1.7],'sehat',[],'Kelompok 150 ekor');
+animals.push(a1,a2,a3,a4);for(let k=0;k<7;k++)prod.push({id:id(),demo:1,type:'telur',qty:120+k*3,date:D(-k),note:'Kandang C',val:0});
+for(let k=0;k<5;k++){const T=(type,cat,note,amount,off)=>{const iso=D(-30*k-off);txs.push({id:id(),demo:1,type,cat,note,amount,iso,date:dd(iso)})};
+T('income','Hasil produksi','Penjualan telur',2500000+k*200000,3);T('expense','Pakan','Beli pakan & konsentrat',1800000,8);T('expense','Tenaga kerja','Upah pekerja',700000,12);if(k===2)T('income','Penjualan ternak','Jual sapi jantan',12000000,5);if(k===1)T('expense','Obat & vaksin','Vitamin & vaksin',350000,6)}
+rem.push({id:id(),demo:1,aid:a1.id,type:'vaksin',title:'Vaksin PMK: Si Bleki',date:D(3),done:0},{id:id(),demo:1,aid:a4.id,type:'vaksin',title:'Vaksin ND: Ayam Petelur',date:D(-2),done:0},{id:id(),demo:1,aid:a2.id,type:'kawin',title:'Jadwal kawin: Manis',date:D(10),done:0});
+feed.push({id:id(),demo:1,name:'Konsentrat',qty:40,min:50,unit:'kg'},{id:id(),demo:1,name:'Hijauan',qty:300,min:100,unit:'kg'});
+debts.push({id:id(),demo:1,type:'hutang',party:'Toko Pakan Makmur',note:'Pembelian pakan 5 karung',amount:1500000,paid:0,date:D(-10),due:D(5),created:Date.now()},{id:id(),demo:1,type:'piutang',party:'Pak Haji Umar',note:'Jual 2 kambing',amount:5000000,paid:0,date:D(-3),due:D(14),created:Date.now()});
+save();show('home')}
+function clearDemo(){if(!confirm('Hapus semua data contoh?'))return;const k=l=>l.filter(x=>!x.demo);animals=k(animals);txs=k(txs);rem=k(rem);feed=k(feed);debts=k(debts);prod=k(prod);save()}
+
+/* === Fitur tambahan === */
+let prod=L('siTernakProd',[]),out=L('siTernakOut',[]),pend=/^#a=(\d+)/.exec(location.hash),dip=null;
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const GEST={Sapi:283,Kerbau:310,Kambing:150,Domba:150,Babi:114,Kelinci:31};
+const TIPS=['Timbang ternak setiap bulan untuk memantau pertumbuhan.','Pisahkan ternak sakit dari kandang utama agar penyakit tidak menular.','Catat setiap pengeluaran pakan, biaya terbesar peternakan biasanya ada di sini.','Ganti air minum setiap hari dan bersihkan tempatnya.','Jadwalkan vaksin dan obat cacing secara rutin, jangan menunggu ternak sakit.','Simpan stok pakan minimal untuk 7 hari ke depan.','Kandang yang bersih dan kering mengurangi risiko penyakit.','Foto ternak berkala untuk membandingkan kondisi tubuhnya.','Ekspor backup data setiap minggu.','Nafsu makan menurun sering jadi tanda pertama ternak sakit.','Hitung FCR lele dan ayam untuk melihat efisiensi pakan.','Catat tanggal kawin agar perkiraan kelahiran bisa diingatkan.'];
+/* Sinkron cloud (Firestore) */
+let syncT=null;const SK='siTernakUpdated';
+function syncSt(m){const e=$('syncSt');if(e)e.textContent=m}
+function cloudRef(){const u=window.firebase&&firebase.apps.length&&firebase.auth().currentUser;return u&&firebase.firestore?firebase.firestore().collection('users').doc(u.uid):null}
+function snapshot(){const o={};for(const k in KEYS)o[k]=KEYS[k]();o.siTernakAnimals=animals.map(({photo,...r})=>r);return o}
+function schedulePush(){localStorage.setItem(SK,Date.now());clearTimeout(syncT);syncT=setTimeout(pushCloud,1500)}
+async function pushCloud(){const r=cloudRef();if(!r)return;try{await r.set({data:JSON.stringify(snapshot()),updated:Number(localStorage.getItem(SK))||Date.now()},{merge:true});syncSt('✅ Tersinkron '+new Date().toLocaleTimeString('id-ID')+' (foto tersimpan di perangkat)')}catch(e){syncSt('⚠️ Gagal sinkron: '+(e.code||e.message)+(e.code==='permission-denied'?' — atur Firestore Rules.':''))}}
+async function syncNow(){const r=cloudRef();if(!r)return syncSt('Masuk dengan Google untuk sinkron cloud.');try{syncSt('Menyinkronkan...');const s=await r.get(),loc=Number(localStorage.getItem(SK))||0;
+if(s.exists&&s.data().updated>loc){const o=JSON.parse(s.data().data),ph={};animals.forEach(a=>{if(a.photo)ph[a.id]=a.photo});animals=(o.siTernakAnimals||[]).map(a=>({...a,hist:a.hist||[],wts:a.wts||[],photo:ph[a.id]||''}));txs=o.siTernakTxs||[];debts=o.siTernakDebts||[];rem=o.siTernakRem||[];feed=o.siTernakFeed||[];prof=o.siTernakProf||{};prod=o.siTernakProd||[];out=o.siTernakOut||[];localStorage.setItem(SK,s.data().updated);saveLocal();render();syncSt('✅ Data dimuat dari cloud')}else await pushCloud()}catch(e){syncSt('⚠️ '+(e.code||e.message))}}
+/* Ternak keluar, silsilah, QR */
+function outA(id,type){const a=animals.find(x=>x.id===id);if(!a)return;let n=1,price=0,cause='';if(a.qty>1){n=parseInt(prompt('Jumlah ekor yang '+type+' (maks '+a.qty+'):','1'));if(!n||n<1||n>a.qty)return}
+if(type==='terjual'){price=Number(prompt('Total harga jual (Rp):','0'));if(isNaN(price))return}else cause=prompt('Penyebab kematian (opsional):','')||'';
+out.unshift({id:Date.now(),type,n,date:today(),name:a.name||a.kind,kind:a.kind,kandang:a.kandang||'',price,cause});
+if(price>0)txs.unshift({id:Date.now()+1,type:'income',cat:'Penjualan ternak',note:'Jual '+n+' '+(a.name||a.kind),amount:price,iso:today(),date:dd(today())});
+if(n>=a.qty){animals=animals.filter(x=>x.id!==id);rem=rem.filter(r=>r.aid!==id)}else{a.qty-=n;a.hist.push({d:today(),t:type==='terjual'?'Terjual':'Mati',n:n+' ekor'+(cause?' · '+cause:'')})}closeM();save()}
+const gen=a=>{const f=i=>animals.find(x=>x.id===i),m=a.dam&&f(a.dam),s=a.sire&&f(a.sire),k=animals.filter(x=>x.dam===a.id||x.sire===a.id);return(m||s||k.length)?`<div class="facts" style="grid-template-columns:1fr"><div><small>Silsilah</small>${m?'Induk: '+esc(m.name||m.kind)+'<br>':''}${s?'Pejantan: '+esc(s.name||s.kind)+'<br>':''}${k.length?'Anak: '+k.map(x=>esc(x.name||x.kind)).join(', '):''}</div></div>`:''};
+function showQR(id){const a=animals.find(x=>x.id===id);if(!a)return;if(!window.qrcode)return alert('QR Code perlu koneksi internet saat pertama dimuat.');const q=qrcode(0,'M');q.addData(location.href.split('#')[0]+'#a='+id);q.make();
+$('sheet').innerHTML=`<div style="text-align:center"><h2 class="section" style="margin-top:0">${esc(a.name||a.kind)}</h2><div style="background:#fff;display:inline-block;padding:12px;border-radius:14px;width:240px;max-width:100%">${q.createSvgTag(5,0)}</div><p class="muted">${esc(a.kind)} ${a.tag?'· #'+esc(a.tag):''}<br>Scan untuk membuka profil di aplikasi ini.</p></div><div class="two"><button class="primary" onclick="printQR(${id})">🖨️ Cetak</button><button onclick="openAnimal(${id})">← Kembali</button></div>`}
+function printQR(id){const a=animals.find(x=>x.id===id);popPrint('QR '+(a.name||a.kind),`<div style="text-align:center"><h1>${esc(a.name||a.kind)}</h1><div style="width:260px;margin:auto">${$('sheet').querySelector('svg').outerHTML}</div><p>${esc(a.kind)} ${a.tag?'#'+esc(a.tag):''} ${a.kandang?'· '+esc(a.kandang):''}</p></div>`)}
+/* Produksi */
+$('pdDate').value=today();
+$('pdForm').onsubmit=e=>{e.preventDefault();const t=$('pdType').value,q=Number($('pdQty').value),v=Number($('pdVal').value)||0,d=$('pdDate').value||today(),n=$('pdNote').value.trim();prod.unshift({id:Date.now(),type:t,qty:q,date:d,note:n,val:v});if(v&&t!=='pakan')txs.unshift({id:Date.now()+1,type:'income',cat:'Hasil produksi',note:({telur:'Jual telur',ikan:'Panen ikan',susu:'Jual susu'})[t]+(n?' · '+n:''),amount:v,iso:d,date:dd(d)});e.target.reset();$('pdDate').value=today();save()};
+const PT={telur:['🥚','butir'],ikan:['🐟','kg'],susu:['🥛','liter'],pakan:['🌾','kg']},delPd=id=>{prod=prod.filter(p=>p.id!==id);save()};
+function renderProd(){const sum=(t,n)=>prod.filter(p=>p.type===t&&p.date>ago(n)).reduce((s,p)=>s+p.qty,0),egg=sum('telur',7),hens=animals.filter(a=>a.kind.startsWith('Ayam')).reduce((s,a)=>s+a.qty,0),hv=sum('ikan',30),pk=sum('pakan',30);
+$('pEgg').textContent=egg.toLocaleString('id-ID');$('pPct').textContent=hens?Math.round(egg/7/hens*100)+'% produksi/hari ('+hens+' ayam)':'tambah ternak ayam';$('pHar').textContent=hv+' kg';$('pFcr').textContent=hv&&pk?'FCR '+(pk/hv).toFixed(2):'catat pakan untuk FCR';
+const ds=[6,5,4,3,2,1,0].map(ago);bars($('pChart'),ds.map(d=>d.slice(8)),[ds.map(d=>prod.filter(p=>p.type==='telur'&&p.date===d).reduce((s,p)=>s+p.qty,0))],['#d49a1f']);
+$('pdList').innerHTML=prod.slice(0,30).map(p=>`<div class="item"><div><b>${PT[p.type][0]} ${p.qty} ${PT[p.type][1]}</b><div class="muted">${dd(p.date)}${p.note?' · '+esc(p.note):''}${p.val?' · '+rupiah(p.val):''}</div></div><button class="danger mini" onclick="delPd(${p.id})">✕</button></div>`).join('')||'Belum ada catatan produksi.'}
+/* Kalkulator */
+const RATE={Sapi:{p:.10,g:700},Kerbau:{p:.10,g:600},Kambing:{p:.08,g:100},Domba:{p:.08,g:100},Babi:{p:.04,g:600},Kelinci:{p:.06,g:25},Lele:{p:.03,g:15},Ikan:{p:.03,g:10},'Ayam Petelur':{f:.11,g:5},Ayam:{f:.1,g:40},Bebek:{f:.15,g:30}};
+$('cKind').innerHTML=Object.keys(RATE).map(k=>`<option>${k}</option>`).join('');
+function cFill(){const a=animals.find(x=>x.id==$('cAn').value);if(!a)return;if(RATE[a.kind])$('cKind').value=a.kind;$('cN').value=a.qty;if(cw(a))$('cW').value=cw(a);if(a.wts.length>1){const f=a.wts[0],l=a.wts[a.wts.length-1],d=(new Date(l.d)-new Date(f.d))/864e5;if(d>0)$('cG').value=Math.round((l.w-f.w)/d*1000)}else $('cG').value=RATE[a.kind]?.g||''}
+function runCalc(){const r=RATE[$('cKind').value],n=+$('cN').value||1,w=+$('cW').value||0,t=+$('cT').value||0,g=+$('cG').value||r.g,p=+$('cP').value||0,day=r.f?r.f*n:r.p*w*n;
+let h=`<div class="balance"><span>Kebutuhan pakan / hari</span><b>${day.toFixed(1)} kg</b></div><div class="balance"><span>Per bulan (30 hari)</span><b>${(day*30).toFixed(0)} kg</b></div>`;
+if(t>w&&g>0){const days=Math.ceil((t-w)*1000/g);h+=`<div class="balance"><span>Menuju ${t} kg</span><b>${days} hari (${dd(ago(-days))})</b></div><div class="balance"><span>Total pakan sampai target</span><b>${(day*days).toFixed(0)} kg</b></div>`}
+if(p&&(t||w))h+=`<div class="balance"><span>Estimasi nilai jual</span><b class="green">${rupiah((t||w)*p*n)}</b></div>`;$('cOut').innerHTML=h}
+/* Ekspor */
+function dl(c,t,n){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:t}));a.download=n;a.click()}
+function exportCSV(){const rows=[['Tanggal','Jenis','Kategori','Keterangan','Nominal']];txs.slice().sort((a,b)=>txIso(a).localeCompare(txIso(b))).forEach(t=>rows.push([txIso(t),t.type==='income'?'Pemasukan':'Pengeluaran',t.cat||'',t.note,t.amount]));dl('\uFEFF'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n'),'text/csv','laporan-keuangan-'+today()+'.csv')}
+function popPrint(title,html){const w=window.open('','_blank');if(!w)return alert('Izinkan pop-up untuk mencetak.');w.document.write(`<!doctype html><meta charset="utf-8"><title>${title}</title><style>body{font-family:system-ui;padding:24px;color:#183329}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left}h1{color:#174d35}</style>${html}`);w.document.close();setTimeout(()=>w.print(),400)}
+function printReport(){const st=periodStart(),T=txs.filter(t=>!st||txIso(t)>=st).sort((a,b)=>txIso(a).localeCompare(txIso(b))),S=ty=>T.filter(t=>t.type===ty).reduce((s,t)=>s+t.amount,0),i=S('income'),x=S('expense');
+popPrint('Laporan SI TERNAK',`<h1>${esc(prof.farm||'SI TERNAK')}</h1><p>Laporan peternakan · dicetak ${dd(today())}${st?' · sejak '+dd(st):' · seluruh periode'}</p><h2>Ringkasan keuangan</h2><p>Pemasukan: <b>${rupiah(i)}</b> · Pengeluaran: <b>${rupiah(x)}</b> · Laba bersih: <b>${sgn(i-x)}</b></p><h2>Ringkasan ternak</h2><p>Total populasi: <b>${animals.reduce((n,a)=>n+(Number(a.qty)||0),0)} ekor/unit</b> · Jenis ternak: <b>${new Set(animals.map(a=>a.kind)).size}</b> · Sedang sakit: <b>${animals.filter(a=>a.health==='sakit').reduce((n,a)=>n+(Number(a.qty)||0),0)}</b></p><table><tr><th>Jenis</th><th>Jumlah</th><th>Kondisi</th></tr>${[...new Set(animals.map(a=>a.kind))].map(k=>{const aa=animals.filter(a=>a.kind===k);return `<tr><td>${esc(k)}</td><td>${aa.reduce((n,a)=>n+(Number(a.qty)||0),0)}</td><td>${aa.filter(a=>a.health==='sakit').reduce((n,a)=>n+(Number(a.qty)||0),0)} sakit</td></tr>`}).join('')}</table><h2>Stok pakan</h2><table><tr><th>Nama</th><th>Stok</th><th>Minimum</th></tr>${feed.map(f=>`<tr><td>${esc(f.name)}</td><td>${esc(f.qty)} ${esc(f.unit)}</td><td>${esc(f.min)} ${esc(f.unit)}</td></tr>`).join('')}</table><h2>Rincian transaksi</h2><table><tr><th>Tanggal</th><th>Kategori</th><th>Keterangan</th><th>Nominal</th></tr>${T.map(t=>`<tr><td>${dd(txIso(t))}</td><td>${esc(t.cat||'')}</td><td>${esc(t.note)}</td><td>${t.type==='income'?'+':'−'}${rupiah(t.amount)}</td></tr>`).join('')}</table>`)}
+/* FAB, PWA, render tambahan */
+function fabOpen(){$('sheet').innerHTML='<h2 class="section" style="margin-top:0">Tambah cepat</h2><div class="quick">'+[['🐾','Tambah ternak','data','animalForm'],['💸','Catat transaksi','finance','financeForm'],['💉','Catat kesehatan','health','hForm'],['🥚','Catat produksi','prod','pdForm']].map(x=>`<button onclick="closeM();show('${x[2]}');setTimeout(()=>$('${x[3]}').scrollIntoView({behavior:'smooth'}),200)"><span>${x[0]}</span><span>${x[1]}</span></button>`).join('')+'</div><button style="width:100%;margin-top:12px" onclick="closeM()">Tutup</button>';$('modal').classList.remove('hidden')}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('pwaBtn')?.classList.remove('hidden')});
+async function pwaInstall(){if(!dip)return;dip.prompt();await dip.userChoice;dip=null;$('pwaBtn').classList.add('hidden')}
+function renderX(){const sv=(id,h)=>{const e=$(id),v=e.value;e.innerHTML=h;if(v)e.value=v},opt=l=>l.map(a=>`<option value="${a.id}">${esc(a.name||a.kind)} (${esc(a.kind)})</option>`).join(''),no='<option value="">– tidak ada –</option>';
+sv('dam',no+opt(animals.filter(a=>a.sex!=='Jantan')));sv('sire',no+opt(animals.filter(a=>a.sex!=='Betina')));sv('cAn','<option value="">– pilih ternak –</option>'+opt(animals));
+$('tipText').textContent='💡 '+TIPS[Math.floor(Date.now()/864e5)%TIPS.length];renderProd();
+$('outCount').textContent=out.length+' catatan';$('outList').innerHTML=out.slice(0,30).map(o=>`<div class="item"><div><b>${o.type==='terjual'?'💰 Terjual':'🕊️ Mati'}: ${esc(o.name)}</b><div class="muted">${o.n} ekor · ${dd(o.date)}${o.price?' · '+rupiah(o.price):''}${o.cause?' · '+esc(o.cause):''}</div></div></div>`).join('')||'Belum ada ternak yang keluar.';
+if(!$('syncSt').textContent)syncSt(cloudRef()?'Belum disinkronkan.':'Masuk dengan Google untuk menyimpan data di cloud.');
+if(pend&&!$('appMain').classList.contains('app-hidden')){const a=animals.find(x=>x.id==pend[1]);pend=null;if(a)openAnimal(a.id)}}
+new MutationObserver(()=>renderX()).observe($('appMain'),{attributes:true,attributeFilter:['class']});
+
+/* Navigasi */
+const SUB={debts:'finance',prod:'more',calc:'more',charts:'more',notif:'more',settings:'more',plans:'more'},ALL=['home','data','finance','debts','health','more','prod','calc','charts','notif','settings','plans'];
+function show(w){ALL.forEach(x=>$(x).classList.toggle('hidden',x!==w));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('primary',b.dataset.t===(SUB[w]||w)));window.scrollTo({top:0,behavior:'smooth'});if(w==='charts')renderCharts()}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+
+/* Form ternak */
+function photo(f){return new Promise(r=>{if(!f)return r('');const im=new Image,fr=new FileReader;fr.onload=()=>{im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,320/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.7))};im.src=fr.result};fr.readAsDataURL(f)})}
+$('animalForm').onsubmit=async e=>{e.preventDefault();const w=parseFloat($('aw').value)||0,t=today();animals.unshift({id:Date.now(),kind:$('kind').value,name:$('groupName').value.trim(),tag:$('tag').value.trim(),kandang:$('kandang').value.trim(),dam:+$('dam').value||0,sire:+$('sire').value||0,sex:$('sex').value,birth:$('birth').value,qty:Number($('qty').value)||1,notes:$('notes').value.trim(),photo:await photo($('photo').files[0]),health:'sehat',hist:[{d:t,t:'Terdaftar',n:'Ternak ditambahkan'}],wts:w?[{d:t,w}]:[],date:new Date().toLocaleDateString('id-ID')});e.target.reset();$('qty').value=1;save();show('data')};
+const thumb=a=>a.photo?`<img class="th" src="${a.photo}" alt="">`:`<div class="th">${EM[a.kind]||'🐾'}</div>`;
+const badge=h=>`<span class="bd ${h}">${h==='sehat'?'Sehat':h==='sakit'?'Sakit':'Dirawat'}</span>`;
+function openAnimal(id){const a=animals.find(x=>x.id===id);if(!a)return;
+$('sheet').innerHTML=`<div class="row" style="cursor:default">${thumb(a)}<div><b style="font-size:18px">${esc(a.name||a.kind)}</b><div class="muted">${esc(a.kind)} · ${esc(a.sex||'')} ${a.tag?'· #'+esc(a.tag):''}</div></div>${badge(a.health)}</div>
+<div class="facts"><div><small>Umur</small>${age(a.birth)}</div><div><small>Berat terakhir</small>${cw(a)?cw(a)+' kg':'–'}</div><div><small>Tanggal lahir</small>${dd(a.birth)}</div><div><small>Kandang</small>${esc(a.kandang||'–')}</div></div>
+${gen(a)}${a.notes?`<p class="muted">${esc(a.notes)}</p>`:''}
+<div class="two"><input id="nw" type="number" step="0.1" placeholder="Berat baru (kg)"><button class="primary" onclick="addW(${id})">Simpan berat</button></div>
+<div class="two" style="margin-top:8px"><select id="nh"><option value="sehat">Sehat</option><option value="sakit">Sakit</option><option value="perawatan">Dirawat</option></select><button onclick="setH(${id})">Ubah status</button></div>
+<h2 class="section">Riwayat</h2>${[...a.hist].sort((x,y)=>y.d.localeCompare(x.d)).map(h=>`<div class="item"><div><b>${esc(h.t)}</b><div class="muted">${esc(h.n||'')}</div></div><span class="muted">${dd(h.d)}</span></div>`).join('')||'<p class="muted">Belum ada riwayat.</p>'}
+<div class="two" style="margin-top:14px"><button onclick="outA(${id},'terjual')">💰 Tandai terjual</button><button onclick="outA(${id},'mati')">🕊️ Tandai mati</button><button onclick="showQR(${id})">🔳 QR Code</button><button onclick="closeM()">Tutup</button></div><button class="danger" style="width:100%;margin-top:8px" onclick="delAnimal(${id})">Hapus data</button>`;
+$('nh').value=a.health;$('modal').classList.remove('hidden')}
+function closeM(){$('modal').classList.add('hidden')}$('modal').onclick=e=>{if(e.target.id==='modal')closeM()};
+function addW(id){const a=animals.find(x=>x.id===id),w=parseFloat($('nw').value);if(!w)return;a.wts.push({d:today(),w});a.hist.push({d:today(),t:'Timbang',n:w+' kg'});save();openAnimal(id)}
+function setH(id){const a=animals.find(x=>x.id===id),v=$('nh').value;if(v!==a.health){a.health=v;a.hist.push({d:today(),t:'Status: '+v,n:''});save()}openAnimal(id)}
+function delAnimal(id){if(confirm('Hapus data ternak ini?')){animals=animals.filter(a=>a.id!==id);rem=rem.filter(r=>r.aid!==id);closeM();save()}}
+
+/* Keuangan */
+const CAT={income:['Penjualan ternak','Hasil produksi','Lainnya'],expense:['Pakan','Obat & vaksin','Tenaga kerja','Perawatan kandang','Pembelian ternak','Lainnya']};
+function cats(){$('txCat').innerHTML=CAT[$('txType').value].map(c=>`<option>${c}</option>`).join('')}$('txType').onchange=cats;cats();$('txDate').value=today();
+$('financeForm').onsubmit=e=>{e.preventDefault();const iso=$('txDate').value||today();txs.unshift({id:Date.now(),type:$('txType').value,cat:$('txCat').value,note:$('txNote').value.trim(),amount:Number($('txAmount').value),iso,date:dd(iso)});e.target.reset();cats();$('txDate').value=today();save()};
+function delTx(id){if(confirm('Hapus transaksi ini?')){txs=txs.filter(t=>t.id!==id);save()}}
+
+/* Hutang & piutang */
+let debtFilter='all';
+$('debtDate').value=today();
+$('debtForm').onsubmit=e=>{e.preventDefault();const iso=$('debtDate').value||today(),amount=Number($('debtAmount').value);if(!amount||amount<1)return alert('Nominal harus lebih dari 0.');debts.unshift({id:Date.now(),type:$('debtType').value,party:$('debtParty').value.trim(),note:$('debtNote').value.trim(),amount,paid:0,date:iso,due:$('debtDue').value||'',created:Date.now()});e.target.reset();$('debtDate').value=today();save();show('debts')};
+function debtRemaining(d){return Math.max(0,(Number(d.amount)||0)-(Number(d.paid)||0))}
+function setDebtFilter(v){debtFilter=v;renderDebts()}
+function addDebtPayment(id){const d=debts.find(x=>x.id===id);if(!d)return;const left=debtRemaining(d);if(!left)return;const raw=prompt('Sisa '+rupiah(left)+'. Masukkan jumlah pembayaran/penerimaan:',String(left));if(raw===null)return;const amount=Number(raw);if(!Number.isFinite(amount)||amount<=0||amount>left)return alert('Nominal tidak valid. Masukkan angka lebih dari 0 dan tidak melebihi sisa.');d.paid=(Number(d.paid)||0)+amount;d.payments=d.payments||[];d.payments.push({date:today(),amount});save()}
+function deleteDebt(id){if(confirm('Hapus catatan hutang/piutang ini?')){debts=debts.filter(d=>d.id!==id);save()}}
+function renderDebts(){const open=debts.filter(d=>debtRemaining(d)>0),sum=(type)=>open.filter(d=>d.type===type).reduce((n,d)=>n+debtRemaining(d),0);const h=sum('hutang'),r=sum('piutang');$('debtTotal').textContent=rupiah(h);$('receivableTotal').textContent=rupiah(r);$('homeDebt').textContent=rupiah(h);$('homeReceivable').textContent=rupiah(r);let list=debts.slice();if(debtFilter==='open')list=list.filter(d=>debtRemaining(d)>0);else if(debtFilter!=='all')list=list.filter(d=>d.type===debtFilter);$('debtCount').textContent=list.length+' catatan';['All','Hutang','Piutang','Open'].forEach(x=>{const el=$('debtFilter'+x);if(el)el.classList.toggle('primary',debtFilter===({All:'all',Hutang:'hutang',Piutang:'piutang',Open:'open'}[x]))});list.sort((a,b)=>(debtRemaining(a)===0)-(debtRemaining(b)===0)||(a.due||'9999').localeCompare(b.due||'9999')||b.id-a.id);$('debtList').innerHTML=list.map(d=>{const left=debtRemaining(d),paid=Number(d.paid)||0,done=left<=0,late=!done&&d.due&&daysTo(d.due)<0;return `<div class="item" style="align-items:flex-start"><div style="flex:1;min-width:0"><b>${d.type==='hutang'?'📤 Hutang':'📥 Piutang'} · ${esc(d.party)}</b><div class="muted">${esc(d.note)} · ${dd(d.date)}</div><div style="margin-top:5px"><b class="${d.type==='hutang'?'red':'green'}">${rupiah(d.amount)}</b><div class="muted">Dibayar/diterima: ${rupiah(paid)} · Sisa: <b>${rupiah(left)}</b></div>${d.payments?.length?`<div class="muted">Riwayat: ${d.payments.map(p=>dd(p.date)+' '+rupiah(p.amount)).join(' · ')}</div>`:''}<div class="muted ${late?'red':''}">${done?'✓ Lunas':d.due?'Jatuh tempo: '+dd(d.due)+(late?' · Terlambat '+(-daysTo(d.due))+' hari':' · '+(daysTo(d.due)===0?'Hari ini':daysTo(d.due)+' hari lagi')):'Belum ada jatuh tempo'}</div></div></div><div style="display:grid;gap:6px"><span class="bd ${done?'':'perawatan'}">${done?'Lunas':paid>0?'Sebagian':'Belum lunas'}</span>${!done?`<button class="mini" onclick="addDebtPayment(${d.id})">Bayar / terima</button>`:''}<button class="danger mini" onclick="deleteDebt(${d.id})">Hapus</button></div></div>`}).join('')||'<p class="muted">Belum ada catatan pada kategori ini.</p>'}
+
+
+/* Kesehatan */
+$('hDate').value=today();
+$('hForm').onsubmit=e=>{e.preventDefault();const a=animals.find(x=>x.id==$('hAnimal').value);if(!a)return alert('Tambahkan data ternak dulu.');const ty=$('hType').value,d=$('hDate').value||today(),n=$('hNote').value.trim(),nx=$('hNext').value,nm=a.name||a.kind;
+if(ty.startsWith('Jadwal'))rem.push({id:Date.now(),aid:a.id,type:ty==='Jadwal kawin'?'kawin':'vaksin',title:ty+': '+nm,date:d,done:0});
+else{a.hist.push({d,t:ty,n});if(ty==='Sakit')a.health='sakit';else if(ty==='Obat / pengobatan')a.health='perawatan';else if(ty==='Sembuh')a.health='sehat';
+const gd=GEST[a.kind];if(ty==='Kawin / IB'&&!nx&&gd){const dt=new Date(d+'T00:00');dt.setDate(dt.getDate()+gd);rem.push({id:Date.now()+1,aid:a.id,type:'kawin',title:'Perkiraan lahir: '+nm,date:new Date(dt-dt.getTimezoneOffset()*6e4).toISOString().slice(0,10),done:0})}if(nx)rem.push({id:Date.now(),aid:a.id,type:ty==='Vaksin'?'vaksin':ty==='Kawin / IB'?'kawin':'lain',title:(ty==='Kawin / IB'?'Cek kebuntingan / lahir: ':'Lanjutan '+ty.toLowerCase()+': ')+nm,date:nx,done:0})}
+e.target.reset();$('hDate').value=today();save()};
+const doneRem=id=>{rem.find(r=>r.id===id).done=1;save()},delRem=id=>{rem=rem.filter(r=>r.id!==id);save()};
+$('fForm').onsubmit=e=>{e.preventDefault();feed.push({id:Date.now(),name:$('fName').value.trim(),qty:Number($('fQty').value),min:Number($('fMin').value)||0,unit:$('fUnit').value.trim()||'kg'});e.target.reset();$('fUnit').value='kg';save()};
+function editFeed(id){const f=feed.find(x=>x.id===id),v=prompt('Stok baru '+f.name+' ('+f.unit+'):',f.qty);if(v!==null&&v!==''&&!isNaN(v)){f.qty=Number(v);save()}}
+const delFeed=id=>{if(confirm('Hapus stok ini?')){feed=feed.filter(f=>f.id!==id);save()}};
+
+/* Notifikasi */
+const RI={vaksin:'💉',kawin:'💞',lain:'📌'};
+function notifs(){const n=[];
+rem.filter(r=>!r.done).forEach(r=>{const d=daysTo(r.date);if(d<=7)n.push({ic:RI[r.type]||'📌',p:d<0?0:1,t:r.title,s:d<0?`Terlambat ${-d} hari (${dd(r.date)})`:d===0?'Hari ini':`${d} hari lagi (${dd(r.date)})`,id:r.id})});
+feed.forEach(f=>{if(f.qty<=f.min)n.push({ic:'🌾',p:f.qty<=0?0:1,t:'Stok '+f.name+(f.qty<=0?' habis':' menipis'),s:`Sisa ${f.qty} ${f.unit} (minimum ${f.min})`})});
+animals.filter(a=>a.health==='sakit').forEach(a=>n.push({ic:'🤒',p:0,t:(a.name||a.kind)+' sedang sakit',s:(a.kandang||'')+' · buka profil untuk riwayat',aid:a.id}));
+debts.filter(d=>debtRemaining(d)>0&&d.due&&daysTo(d.due)<=7).forEach(d=>{const dt=daysTo(d.due);n.push({ic:d.type==='hutang'?'💸':'💰',p:dt<0?0:1,t:(d.type==='hutang'?'Hutang jatuh tempo: ':'Piutang jatuh tempo: ')+d.party,s:(dt<0?'Terlambat '+(-dt)+' hari':dt===0?'Jatuh tempo hari ini':'Jatuh tempo '+dt+' hari lagi')+' · Sisa '+rupiah(debtRemaining(d))})});
+return n.sort((a,b)=>a.p-b.p)}
+const ntHtml=n=>`<div class="nt p${n.p}"><span style="font-size:22px">${n.ic}</span><div style="flex:1"><b>${esc(n.t)}</b><div class="muted">${esc(n.s)}</div></div>${n.id?`<button class="mini" onclick="doneRem(${n.id})">Selesai</button>`:n.aid?`<button class="mini" onclick="openAnimal(${n.aid})">Buka</button>`:''}</div>`;
+
+/* Grafik */
+function bars(el,labels,series,colors){const W=320,H=170,p=30,mx=Math.max(1,...series.flat()),g=(W-p)/labels.length,bw=Math.min(20,(g-6)/series.length);let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+for(let i=0;i<=3;i++){const y=H-24-(H-44)*i/3;s+=`<line x1="${p}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${p-3}" y="${y+3}" font-size="8" text-anchor="end" fill="var(--muted)">${short(mx*i/3)}</text>`}
+labels.forEach((l,i)=>{series.forEach((sr,j)=>{const h=(H-44)*Math.max(0,sr[i])/mx;s+=`<rect x="${p+g*i+(g-bw*series.length)/2+bw*j}" y="${H-24-h}" width="${bw-1}" height="${h}" rx="3" fill="${colors[j]}"/>`});s+=`<text x="${p+g*i+g/2}" y="${H-10}" font-size="9" text-anchor="middle" fill="var(--muted)">${l}</text>`});el.innerHTML=s+'</svg>'}
+function line(el,pts){if(pts.length<2){el.innerHTML='<p class="muted">Butuh minimal 2 catatan berat. Catat berat di profil ternak.</p>';return}
+const W=320,H=160,p=30,mx=Math.max(...pts.map(x=>x.v)),mn=Math.min(...pts.map(x=>x.v)),r=(mx-mn)||1,X=i=>p+(W-p-12)*i/(pts.length-1),Y=v=>H-28-(H-50)*(v-mn)/r;
+el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%"><polyline fill="none" stroke="#26734c" stroke-width="2.5" points="${pts.map((x,i)=>X(i)+','+Y(x.v)).join(' ')}"/>${pts.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.v)}" r="3.5" fill="#26734c"/><text x="${X(i)}" y="${Y(x.v)-8}" font-size="9" text-anchor="middle" fill="currentColor">${x.v}</text><text x="${X(i)}" y="${H-8}" font-size="8" text-anchor="middle" fill="var(--muted)">${x.l}</text>`).join('')}</svg>`}
+const BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+function renderCharts(){const ms=[];const range=Number($('gRange')?.value||6);for(let i=range-1;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);ms.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'))}
+const lb=ms.map(m=>BL[+m.slice(5)-1]),sum=(m,f)=>txs.filter(t=>txMonth(t)===m&&f(t)).reduce((s,t)=>s+t.amount,0),inc=ms.map(m=>sum(m,t=>t.type==='income')),exp=ms.map(m=>sum(m,t=>t.type==='expense'));
+bars($('chFlow'),lb,[inc,exp],['#39865b','#d4614f']);
+const net=inc.map((v,i)=>v-exp[i]),mx=Math.max(1,...net.map(Math.abs));
+$('chProfit').innerHTML=ms.map((m,i)=>`<div class="barrow"><span>${lb[i]}</span><div class="track"><div class="fill" style="width:${Math.abs(net[i])/mx*100}%;background:${net[i]>=0?'#39865b':'#d4614f'}"></div></div><b class="${net[i]>=0?'green':'red'}" style="font-size:11px;text-align:right">${net[i]<0?'−':''}${short(Math.abs(net[i]))}</b></div>`).join('');
+const ec={};txs.filter(t=>t.type==='expense').forEach(t=>ec[t.cat||'Lainnya']=(ec[t.cat||'Lainnya']||0)+t.amount);const et=Object.values(ec).reduce((a,b)=>a+b,0);
+$('chExp').innerHTML=et?Object.entries(ec).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="barrow" style="grid-template-columns:100px 1fr 40px"><span>${esc(k)}</span><div class="track"><div class="fill" style="width:${v/et*100}%;background:#d4614f"></div></div><b>${Math.round(v/et*100)}%</b></div>`).join(''):'<p class="muted">Belum ada pengeluaran.</p>';
+bars($('chSales'),lb,[ms.map(m=>sum(m,t=>t.cat==='Penjualan ternak')),ms.map(m=>sum(m,t=>t.cat==='Hasil produksi'))],['#39865b','#d49a1f']);
+const sel=$('gAnimal'),cur=sel.value;sel.innerHTML=animals.filter(a=>a.wts.length).map(a=>`<option value="${a.id}">${esc(a.name||a.kind)} (${esc(a.kind)})</option>`).join('')||'<option value="">Belum ada data berat</option>';if(cur)sel.value=cur;
+const a=animals.find(x=>x.id==sel.value);line($('chGrowth'),a?a.wts.slice(-8).map(w=>({l:dd(w.d).slice(0,6),v:w.w})):[])}
+$('gAnimal').onchange=renderCharts;$('gRange').onchange=renderCharts;
+
+/* Pengaturan */
+function applyPref(){const dark=pref.theme==='dark'||(pref.theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.toggleAttribute('data-dark',dark);document.documentElement.style.setProperty('--zoom',pref.size);$('sTheme').value=pref.theme;$('sSize').value=pref.size}
+$('sTheme').onchange=e=>{pref.theme=e.target.value;save()};$('sSize').onchange=e=>{pref.size=e.target.value;save()};
+$('pForm').onsubmit=e=>{e.preventDefault();prof={farm:$('pFarm').value.trim(),owner:$('pOwner').value.trim(),loc:$('pLoc').value.trim()};save();alert('Profil disimpan.')};
+const PRO_PRICES={'3 bulan':10000,'6 bulan':23000,'1 tahun':35000};
+function renderPlan(){const plan=L('siTernakPlan',{tier:'free'});$('currentPlanName').textContent=plan.tier==='pro'?'SI TERNAK Pro':'Gratis';$('currentPlanStatus').textContent=plan.tier==='pro'&&plan.expiresAt?'Aktif sampai '+new Date(plan.expiresAt).toLocaleDateString('id-ID'):'Kamu menggunakan paket Gratis. Pro belum aktif.';const req=L('siTernakProRequest',null);$('proRequestStatus').textContent=req?'Permintaan terakhir: Pro '+req.duration+' · '+rupiah(req.price)+' (menunggu metode pembayaran dan verifikasi).':''}
+function chooseFreePlan(){localStorage.setItem('siTernakPlan',JSON.stringify({tier:'free'}));renderPlan();alert('Paket Gratis dipilih. Fitur dasar tetap bisa digunakan.')}
+function requestPro(duration,price){const req={duration,price,createdAt:new Date().toISOString(),status:'pending'};localStorage.setItem('siTernakProRequest',JSON.stringify(req));renderPlan();alert('Paket Pro '+duration+' seharga '+rupiah(price)+' sudah dipilih. Pembayaran belum tersedia di aplikasi, jadi Pro belum aktif. Admin perlu menyiapkan metode pembayaran dan verifikasi terlebih dahulu.')}
+function renderSettings(){if($('currentPlanName'))renderPlan();const u=window.firebase&&firebase.apps.length?firebase.auth().currentUser:null,pr=window.siTernakProfile||{};$('acct').innerHTML=u?`<b>${esc(pr.displayName||u.displayName||'Peternak')}</b><div class="muted">@${esc(pr.username||'username-belum-diatur')} · ${esc(u.email||'')} · Login Google</div>`:'<b>Mode tanpa akun</b><div class="muted">Data hanya tersimpan di perangkat ini.</div>'}
+async function logout(){if(!confirm('Keluar dari akun?'))return;localStorage.removeItem('siTernakMode');try{await firebase.auth().signOut()}catch(e){}location.reload()}
+function exportData(){const o={app:'SI TERNAK',at:new Date().toISOString(),profile:window.siTernakProfile||null};for(const k in KEYS)o[k]=KEYS[k]();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='si-ternak-backup-'+today()+'.json';a.click()}
+$('imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader;r.onload=()=>{try{const o=JSON.parse(r.result);if(o.app!=='SI TERNAK')throw 0;if(!confirm('Data saat ini akan diganti dengan backup. Lanjutkan?'))return;for(const k in KEYS)if(o[k]!==undefined)localStorage.setItem(k,JSON.stringify(o[k]));location.reload()}catch(x){alert('File backup tidak valid.')}};r.readAsText(f)};
+function resetAll(){if(confirm('Hapus SEMUA data ternak, keuangan, jadwal, dan stok? Tidak bisa dibatalkan.')){for(const k in KEYS)localStorage.removeItem(k);location.reload()}}
+if(window.firebase&&firebase.apps.length)firebase.auth().onAuthStateChanged(u=>{renderSettings();if(u)setTimeout(syncNow,800)});
+
+/* Render utama */
+function render(){applyPref();
+const total=animals.reduce((s,a)=>s+a.qty,0),inc=txs.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0),exp=txs.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0),net=inc-exp;
+$('heroTotal').textContent=total.toLocaleString('id-ID');$('heroKinds').textContent=new Set(animals.map(a=>a.kind)).size;$('heroReminders').textContent=rem.filter(r=>!r.done).length;$('heroFeed').textContent=feed.length;
+$('total').textContent=total.toLocaleString('id-ID');$('sick').textContent=animals.filter(a=>a.health==='sakit').reduce((s,a)=>s+a.qty,0);
+$('income').textContent=$('income2').textContent=rupiah(inc);$('expense').textContent=$('expense2').textContent=rupiah(exp);$('net').textContent=rupiah(net);$('net').className=net>=0?'green':'red';
+const k={};animals.forEach(a=>{const n=a.kandang||'Tanpa kandang',v=k[n]=k[n]||{q:0,s:0,j:new Set()};v.q+=a.qty;if(a.health==='sakit')v.s+=a.qty;v.j.add(a.kind)});
+$('kCount').textContent=Object.keys(k).length+' kandang';
+$('kandangList').innerHTML=Object.entries(k).map(([n,v])=>`<div class="item"><div><b>🏠 ${esc(n)}</b><div class="muted">${[...v.j].map(esc).join(', ')}</div></div><div style="text-align:right"><b>${v.q}</b><div class="muted">${v.s?v.s+' sakit':'sehat'}${(()=>{const d=out.filter(o=>o.type==='mati'&&(o.kandang||'Tanpa kandang')===n).reduce((s,o)=>s+o.n,0);return d?' · mati '+d+' ('+Math.round(d/(d+v.q)*100)+'%)':''})()}</div></div></div>`).join('')||'Belum ada kandang. Isi kolom kandang saat menambah ternak.';
+const kinds={};animals.forEach(a=>kinds[a.kind]=(kinds[a.kind]||0)+a.qty);const en=Object.entries(kinds).sort((a,b)=>b[1]-a[1]);$('speciesCount').textContent=en.length+' jenis';
+$('species').innerHTML=en.length?en.map(([n,v])=>`<div class="barrow"><span>${esc(n)}</span><div class="track"><div class="fill" style="width:${Math.max(3,v/total*100)}%"></div></div><b>${v}</b></div>`).join(''):'Belum ada data ternak.';
+const act=[...animals.map(a=>({time:a.id,text:`Menambahkan ${a.kind} ${a.name||''} · ${a.qty} ekor/unit`})),...txs.map(t=>({time:t.id,text:`${t.type==='income'?'Pemasukan':'Pengeluaran'} · ${t.note} · ${rupiah(t.amount)}`})),...debts.map(d=>({time:d.created||d.id,text:`${d.type==='hutang'?'Hutang':'Piutang'} · ${d.party} · ${rupiah(d.amount)}`}))].sort((a,b)=>b.time-a.time).slice(0,5);
+$('recent').innerHTML=act.length?act.map(a=>`<div class="item"><span>${esc(a.text)}</span></div>`).join(''):'Belum ada aktivitas.';
+$('animalCount').textContent=animals.length+' data';
+const fq=$('aq').value.toLowerCase(),ff=$('af').value,fa=animals.filter(a=>(!ff||a.health===ff)&&(!fq||[a.name,a.tag,a.kandang,a.kind].join(' ').toLowerCase().includes(fq)));$('animalList').className=fa.length?'acards':'muted';$('animalList').innerHTML=fa.map(a=>`<div class="acard" onclick="openAnimal(${a.id})">${a.photo?`<img src="${a.photo}" alt="">`:`<div class="ph">${EM[a.kind]||'🐾'}</div>`}<div class="ab">${badge(a.health)}</div><div class="ac"><b>${esc(a.name||a.kind)}</b><small>${esc(a.kind)}${a.sex?' · '+esc(a.sex):''}${a.tag?' · #'+esc(a.tag):''}${a.qty>1?' · '+a.qty+' ekor':''}</small><div class="chips"><span>⚖️ ${cw(a)?cw(a)+' kg':'–'}</span><span>🎂 ${age(a.birth)}</span></div><small>🏠 ${esc(a.kandang||'–')}</small></div></div>`).join('')||'Belum ada data ternak.';
+$('txCount').textContent=txs.length+' transaksi';
+$('txList').innerHTML=txs.map(t=>`<div class="item"><div><b>${esc(t.note)}</b><div class="muted">${esc(t.date)} · ${esc(t.cat||(t.type==='income'?'Pemasukan':'Pengeluaran'))}</div></div><b class="${t.type==='income'?'green':'red'}">${t.type==='income'?'+':'−'}${rupiah(t.amount)}</b><button class="danger" onclick="delTx(${t.id})">✕</button></div>`).join('')||'Belum ada transaksi.';
+const hs=$('hAnimal').value;$('hAnimal').innerHTML=animals.map(a=>`<option value="${a.id}">${esc(a.name||a.kind)} (${esc(a.kind)})</option>`).join('');if(hs)$('hAnimal').value=hs;
+$('sickList').innerHTML=animals.filter(a=>a.health!=='sehat').map(a=>`<div class="item"><div class="row" onclick="openAnimal(${a.id})">${thumb(a)}<div><b>${esc(a.name||a.kind)}</b> ${badge(a.health)}<div class="muted">${esc(a.hist.filter(h=>h.t!=='Timbang').slice(-1)[0]?.n||'')}</div></div></div></div>`).join('')||'Tidak ada ternak sakit 🎉';
+const rs=rem.filter(r=>!r.done).sort((a,b)=>a.date.localeCompare(b.date));
+$('remList').innerHTML=rs.map(r=>{const d=daysTo(r.date);return `<div class="item"><div><b>${RI[r.type]||'📌'} ${esc(r.title)}</b><div class="muted ${d<0?'red':''}">${dd(r.date)} · ${d<0?'terlambat '+-d+' hari':d===0?'hari ini':d+' hari lagi'}</div></div><span><button class="mini" onclick="doneRem(${r.id})">✓</button> <button class="danger mini" onclick="delRem(${r.id})">✕</button></span></div>`}).join('')||'Belum ada jadwal.';
+$('feedList').innerHTML=feed.map(f=>`<div class="item"><div><b>${esc(f.name)}</b><div class="muted ${f.qty<=f.min?'red':''}">${f.qty} ${esc(f.unit)} · min ${f.min}${f.qty<=f.min?' ⚠️':''}</div></div><span><button class="mini" onclick="editFeed(${f.id})">Ubah</button> <button class="danger mini" onclick="delFeed(${f.id})">✕</button></span></div>`).join('')||'Belum ada stok pakan.';
+const n=notifs(),bb=$('bellBadge'),u=n.filter(x=>x.p<2).length;bb.textContent=u;bb.classList.toggle('hidden',!u);
+$('notifList').innerHTML=n.map(ntHtml).join('')||'<p class="muted">Semua aman, tidak ada notifikasi. 🎉</p>';
+$('homeNotif').innerHTML=n.slice(0,3).map(ntHtml).join('')||'Tidak ada notifikasi.';
+$('pFarm').value=prof.farm||'';$('pOwner').value=prof.owner||'';$('pLoc').value=prof.loc||'';
+document.querySelector('.sub').textContent=prof.farm?prof.farm+(prof.loc?' · '+prof.loc:''):'Satu aplikasi untuk semua jenis ternak';
+renderSettings();renderDebts();renderFinance();renderOnb();renderX();if(!$('charts').classList.contains('hidden'))renderCharts()}
+render();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
